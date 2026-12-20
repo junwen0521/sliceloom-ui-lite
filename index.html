@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 9-Slice UI Generator — SliceLoom UI Lite | Game UI Kit &amp; HUD Maker Online</title>
+<meta name="description" content="Free 9-slice UI generator that runs in your browser. Create game UI panels, 4-state buttons, health bars, inventory slots, toggles and sliders from 6 free themes (Pixel RPG, Wooden Tavern, Neon Cyber HUD, Retro CRT, Candy Pop, Clean Flat Dark) at 1x, test them in a live 9-slice stretch tester and interactive HUD sandbox, and export free Panel PNG and Button 4-State Sheet PNG. SliceLoom UI Pro adds 24 themes, 2x/3x/4x HD scales, full kit ZIP with 9-slice metadata, Godot and CSS, and a Unity Editor tool.">
+<meta name="keywords" content="free 9-slice ui generator, 9 slice generator, game ui kit generator, hud generator, ui sprite generator, 9-slice panel, unity spriteborder, godot ninepatch, css border-image, pixel rpg ui, neon cyber hud">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="copyright" content="Copyright (c) 2026 Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://junwen0521.github.io/sliceloom-ui-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SliceLoom UI Lite">
+<meta property="og:title" content="SliceLoom UI Lite — Free 9-Slice UI Generator &amp; Game HUD Kit Maker Online">
+<meta property="og:description" content="Free browser 9-slice UI generator: 6 free themes, live 9-slice stretch tester, border guide overlay, interactive HUD sandbox, free Panel PNG and Button 4-State Sheet PNG at 1x. Pro adds 24 themes, 4x HD scales, full kit ZIP and a Unity Editor tool.">
+<meta property="og:image" content="https://junwen0521.github.io/sliceloom-ui-lite/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SliceLoom UI — procedural 9-slice UI and HUD kits">
+<meta property="og:url" content="https://junwen0521.github.io/sliceloom-ui-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SliceLoom UI Lite — Free 9-Slice UI Generator &amp; Game HUD Kit Maker Online">
+<meta name="twitter:description" content="Free 9-slice UI generator online: game UI panels, 4-state buttons, HP bars, inventory slots, toggles and sliders. 6 free themes, live stretch tester, HUD sandbox, free PNG export.">
+<meta name="twitter:image" content="https://junwen0521.github.io/sliceloom-ui-lite/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%237c5cff%22/><stop offset=%221%22 stop-color=%22%2322d3ee%22/></linearGradient></defs><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22url(%23g)%22/><rect x=%228%22 y=%228%22 width=%2216%22 height=%2216%22 rx=%222%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22/><path d=%22M13 5v22M19 5v22M5 13h22M5 19h22%22 stroke=%22%23fff%22 stroke-width=%221.5%22 opacity=%22.9%22/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SliceLoom UI Lite",
+  "alternateName": "SliceLoom UI Lite (Free Browser Edition)",
+  "url": "https://junwen0521.github.io/sliceloom-ui-lite/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and HTML5 canvas",
+  "description": "Free 9-slice UI generator and game HUD kit maker online with 6 free themes at 1x, a live 9-slice stretch tester, 9-slice border guide overlay, interactive HUD sandbox, and free Panel PNG and Button 4-State Sheet PNG export.",
+  "image": "https://junwen0521.github.io/sliceloom-ui-lite/og-image.png",
+  "featureList": ["Procedural 9-slice UI panels", "4-state button sprite sheets", "Live 9-slice stretch tester", "9-slice border guide overlay", "Interactive HUD sandbox", "Panel and button sheet PNG export"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+<link rel="stylesheet" href="lite.css">
+<!-- SliceLoom UI Lite — offline, fully self-contained. Copyright (c) 2026 Zhang Jun Wen -->
+<style>
+  :root { --bg:#11141b; --panel:#181c26; --panel2:#1f2431; --line:#2c3344; --txt:#e6e9f0; --muted:#8d96aa; --acc:#7c5cff; --acc2:#22d3ee; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:13px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  header.top { display:flex; align-items:center; gap:14px; padding:10px 16px; background:linear-gradient(90deg,#1b1a33,#141824); border-bottom:1px solid var(--line); }
+  .logo { width:34px; height:34px; border-radius:8px; background:linear-gradient(135deg,#7c5cff,#22d3ee); position:relative; flex:none; }
+  .logo:before { content:""; position:absolute; inset:8px; border:2px solid #fff; border-radius:3px; }
+  .logo:after { content:""; position:absolute; inset:8px; background: linear-gradient(#fff,#fff) 33% 0/2px 100% no-repeat, linear-gradient(#fff,#fff) 66% 0/2px 100% no-repeat, linear-gradient(#fff,#fff) 0 33%/100% 2px no-repeat, linear-gradient(#fff,#fff) 0 66%/100% 2px no-repeat; opacity:.9; }
+  h1 { font-size:17px; margin:0; letter-spacing:.2px; }
+  h1 small { color:var(--muted); font-weight:400; font-size:12px; margin-left:8px; }
+  .spacer { flex:1; }
+  .btn { background:var(--panel2); border:1px solid var(--line); border-radius:7px; padding:6px 11px; cursor:pointer; }
+  .btn:hover { border-color:#4a5470; }
+  .btn.primary { background:linear-gradient(135deg,#7c5cff,#5b8cff); border-color:transparent; font-weight:600; }
+  .btn.small { padding:3px 8px; font-size:12px; }
+  .btn.active { border-color:var(--acc2); color:#b8f6ff; }
+  main { display:grid; grid-template-columns: 230px 1fr 290px; height: calc(100% - 56px - 26px); }
+  aside { background:var(--panel); overflow:auto; }
+  aside.left { border-right:1px solid var(--line); }
+  aside.right { border-left:1px solid var(--line); padding:10px 12px; }
+  .cat { padding:10px 12px 4px; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+  .theme { display:flex; align-items:center; gap:8px; padding:6px 12px; cursor:pointer; border-left:3px solid transparent; }
+  .theme:hover { background:#1e2330; }
+  .theme.sel { background:#232842; border-left-color:var(--acc); }
+  .theme canvas { width:40px; height:26px; image-rendering: auto; flex:none; }
+  .theme .tag { margin-left:auto; font-size:10px; color:#9ad; border:1px solid #345; border-radius:4px; padding:0 4px; }
+  section.stage { overflow:auto; padding:12px 14px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .card h2 { margin:0 0 8px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .card h2 .sub { color:var(--muted); font-weight:400; font-size:12px; }
+  .row2 { display:grid; grid-template-columns: 1.1fr 1fr; gap:12px; }
+  .toolbar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+  .kit { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; }
+  .sprite { background:#0d0f15; border:1px solid #262c3a; border-radius:8px; padding:6px; text-align:center; position:relative; }
+  .sprite .lbl { color:var(--muted); font-size:11px; margin-top:4px; white-space:nowrap; }
+  .sprite .dl { position:absolute; top:4px; right:4px; opacity:0; font-size:10px; padding:1px 5px; }
+  .sprite:hover .dl { opacity:1; }
+  canvas.px { image-rendering: pixelated; }
+  .checker { background-color:#20242e; background-image: linear-gradient(45deg,#282d39 25%,transparent 25%),linear-gradient(-45deg,#282d39 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#282d39 75%),linear-gradient(-45deg,transparent 75%,#282d39 75%); background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+  .view { display:flex; align-items:center; justify-content:center; min-height:340px; border-radius:8px; padding:10px; }
+  .ctl { display:flex; align-items:center; gap:8px; margin:6px 0; }
+  .ctl label { width:118px; color:#c3c9d6; flex:none; }
+  .ctl input[type=range] { flex:1; accent-color: var(--acc); }
+  .ctl .val { width:64px; text-align:right; color:var(--acc2); font-variant-numeric: tabular-nums; }
+  .ctl input[type=color] { width:36px; height:24px; border:1px solid var(--line); background:none; padding:0; border-radius:4px; }
+  .ctl select { flex:1; background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:4px; }
+  .grp { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; margin:12px 0 4px; border-top:1px solid var(--line); padding-top:8px; }
+  .hud { position:relative; min-height:340px; border-radius:8px; overflow:hidden; }
+  .hud .abs { position:absolute; }
+  .hud canvas { display:block; }
+  .hudbtn { cursor:pointer; user-select:none; }
+  .hudbtn span, .lbltxt { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:700; pointer-events:none; text-shadow:0 1px 0 rgba(0,0,0,.35); }
+  .states { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .states .st { text-align:center; color:var(--muted); font-size:11px; position:relative; }
+  .inv { display:grid; grid-template-columns: repeat(4, auto); gap:6px; }
+  .inv .cell { position:relative; cursor:pointer; }
+  .inv .cell i { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:20px; }
+  .toggle { position:relative; display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .slider { position:relative; cursor:pointer; }
+  .meta { font-family: ui-monospace, Consolas, monospace; font-size:11px; color:#b9c2d6; white-space:pre; background:#0d0f15; border:1px solid #262c3a; border-radius:6px; padding:6px 8px; overflow:auto; max-height:150px; }
+  footer { height:26px; display:flex; align-items:center; padding:0 16px; gap:16px; color:var(--muted); font-size:11px; border-top:1px solid var(--line); background:var(--panel); }
+  .pill { display:inline-block; padding:1px 7px; border-radius:10px; background:#262c3c; color:#c8d0e0; font-size:11px; }
+  .ok { color:#6ee7a0; } .bad { color:#ff7b7b; }
+  #toast { position:fixed; bottom:36px; left:50%; transform:translateX(-50%); background:#232842; border:1px solid #3b4370; padding:8px 14px; border-radius:8px; display:none; z-index:9; }
+</style>
+</head>
+<body class="lite">
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>SliceLoom UI Lite</strong> · Free Browser Edition — 6 free themes at 1x, live 9-slice stretch tester, border guides, interactive HUD sandbox &amp; free Panel + Button 4-State Sheet PNG export.</span>
+  <a class="promo-cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get SliceLoom UI Pro ($5.99) — 24 Themes, 4x HD Scales, Full Kit ZIP &amp; Unity Editor Tool</a>
+</div>
+<header class="top">
+  <div class="logo"></div>
+  <h1 class="brand-h1">SliceLoom UI <span class="lite-tag">Lite</span> <small>Free 9-Slice UI &amp; HUD Kit Generator · Free Browser Edition · offline</small></h1>
+  <div class="spacer"></div>
+  <label class="btn small">Scale
+    <select id="scale" style="background:transparent;border:0">
+      <option value="1" selected>1x (crisp)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option>
+    </select>
+  </label>
+  <button class="btn" id="btnImport">Import .uikit.json</button>
+  <button class="btn" id="btnRecipe">Export .uikit.json</button>
+  <button class="btn primary" id="btnZip">Export Complete Kit (.zip)</button>
+  <button class="btn" id="btnUnityPkg">Unity 2022.3 LTS+ Editor Package</button>
+  <input type="file" id="fileRecipe" accept=".json,application/json" style="display:none">
+</header>
+<main>
+  <aside class="left" id="themeList"></aside>
+  <section class="stage">
+    <div class="card">
+      <h2>Generated Kit <span class="sub" id="kitInfo"></span>
+        <span class="toolbar"><button class="btn small" id="btnGuidesKit">9-Slice Guides</button><span class="pill" id="pixelPill"></span></span></h2>
+      <div class="kit" id="kitGallery"></div>
+    </div>
+    <div class="row2">
+      <div class="card" id="stretchCard">
+        <h2>Live 9-Slice Stretch Tester <span class="sub" id="stretchSpriteLbl"></span>
+          <span class="toolbar">
+            <select id="stretchSprite" class="btn small"></select>
+            <button class="btn small active" id="btnGuides">Guides</button>
+          </span></h2>
+        <div class="view checker"><canvas id="stretchCanvas"></canvas></div>
+        <div class="ctl"><label>Width</label><input type="range" id="stretchW" min="96" max="480" value="300"><span class="val" id="stretchWv"></span></div>
+        <div class="ctl"><label>Height</label><input type="range" id="stretchH" min="48" max="320" value="170"><span class="val" id="stretchHv"></span></div>
+        <div class="ctl"><label>Preview zoom</label><select id="stretchZoom"><option value="1">1x</option><option value="2">2x</option></select><span class="val" id="cornerCheck"></span></div>
+      </div>
+      <div class="card" id="hudCard">
+        <h2>Live Mockup HUD Sandbox <span class="sub">hover, click, drag</span>
+          <span class="toolbar"><label class="btn small"><input type="checkbox" id="hudDisabled"> Disable buttons</label></span></h2>
+        <div class="hud checker" id="hud"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Button 4-State Preview &amp; Sprite Sheets <span class="sub">Normal · Hover · Pressed · Disabled</span></h2>
+      <div class="states" id="statesRow"></div>
+    </div>
+    <div class="card">
+      <h2>9-Slice Metadata <span class="sub">border order: left, bottom, right, top (Unity spriteBorder)</span></h2>
+      <div class="meta" id="metaBox"></div>
+    </div>
+  </section>
+  <aside class="right">
+    <div class="grp" style="border:0;margin-top:0">Colors</div>
+    <div id="colorCtls"></div>
+    <div class="grp">Shape</div>
+    <div class="ctl"><label>Border thickness</label><input type="range" id="borderWidth" min="1" max="8"><span class="val" id="borderWidthV"></span></div>
+    <div class="ctl"><label>Corner style</label><select id="corner"><option value="round">Rounded</option><option value="chamfer">Chamfered</option><option value="step">Pixel-stepped</option><option value="square">Square</option></select></div>
+    <div class="ctl"><label>Corner size</label><input type="range" id="cornerSize" min="0" max="24"><span class="val" id="cornerSizeV"></span></div>
+    <div class="ctl"><label>Bevel depth</label><input type="range" id="bevel" min="0" max="6"><span class="val" id="bevelV"></span></div>
+    <div class="grp">Lighting &amp; Effects</div>
+    <div class="ctl"><label>Inner glow</label><input type="range" id="innerGlow" min="0" max="10"><span class="val" id="innerGlowV"></span></div>
+    <div class="ctl"><label>Outer drop shadow</label><input type="range" id="shadowSize" min="0" max="10"><span class="val" id="shadowSizeV"></span></div>
+    <div class="grp">Surface</div>
+    <div class="ctl"><label>Texture</label><select id="texture"></select></div>
+    <div class="ctl"><label>Texture amount</label><input type="range" id="textureAmount" min="0" max="100"><span class="val" id="textureAmountV"></span></div>
+    <div class="ctl"><label>Pixel-crisp 1x mode</label><input type="checkbox" id="pixel"></div>
+    <div class="ctl"><label>Glass translucency</label><input type="checkbox" id="glass"></div>
+    <div class="ctl"><label>Panel header bar</label><input type="checkbox" id="header"></div>
+    <div class="ctl"><label>Corner ornaments</label><select id="ornament"><option value="none">None</option><option value="rivet">Rivets</option><option value="gem">Gems</option><option value="rune">Runes</option><option value="leaf">Leaves</option></select></div>
+    <div class="ctl"><label>Seed</label><input type="number" id="seed" style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 6px"><button class="btn small" id="btnSeed">🎲</button></div>
+    <div class="grp">Kit</div>
+    <div class="ctl"><button class="btn" id="btnReset" style="flex:1">Reset to theme defaults</button></div>
+    <div class="ctl"><button class="btn" id="btnRandom" style="flex:1">Randomize variation (seed + hue shift)</button></div>
+  </aside>
+</main>
+<footer id="siteFooter">
+  <span>SliceLoom UI Lite</span><span id="status" class="foot-info">Ready</span>
+  <nav class="more-tools" aria-label="More free indie dev tools">
+    <span class="more-title">More free tools:</span>
+    <a href="https://junwen0521.github.io/retrocrunch-lite/" target="_blank" rel="noopener">RetroCrunch Lite</a>
+    <a href="https://junwen0521.github.io/burstfx-studio-lite/" target="_blank" rel="noopener">BurstFX Studio Lite</a>
+    <a href="https://junwen0521.github.io/chipforge-studio-lite/" target="_blank" rel="noopener">ChipForge Studio Lite</a>
+    <a href="https://junwen0521.github.io/realmgrid-2d-lite/" target="_blank" rel="noopener">RealmGrid 2D Lite</a>
+    <a href="https://junwen0521.github.io/loompbr-lite/" target="_blank" rel="noopener">LoomPBR Lite</a>
+    <a href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Wuyoung Gumroad Store</a>
+  </nav>
+  <span class="foot-copy">UI art you generate is 100% yours, royalty-free · Copyright (c) 2026 Zhang Jun Wen</span>
+</footer>
+<div id="toast"></div>
+<script>
+/* SliceLoom UI v1.0.0 — deterministic procedural 9-slice UI kit engine.
+   Copyright (c) 2026 Zhang Jun Wen */
+(function (root) {
+  'use strict';
+
+  // ---------- deterministic helpers ----------
+  function hashU(x, y, s) {
+    var n = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0;
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    n = n ^ (n >>> 16);
+    return n >>> 0;
+  }
+  function hash01(x, y, s) { return hashU(x, y, s) / 4294967296; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function clampi(v, a, b) { v = Math.round(v); return v < a ? a : (v > b ? b : v); }
+  function hexToRgb(h) {
+    if (typeof h !== 'string') return [255, 0, 255];
+    h = h.trim().replace(/^#/, '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return [255, 0, 255];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function rgbToHex(c) {
+    function p(v) { v = clampi(v, 0, 255).toString(16); return v.length < 2 ? '0' + v : v; }
+    return '#' + p(c[0]) + p(c[1]) + p(c[2]);
+  }
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function lum(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+  function gray(c) { var l = lum(c) * 255; return [l, l, l]; }
+  var WHITE = [255, 255, 255], BLACK = [0, 0, 0];
+
+  // ---------- themes ----------
+  var CATEGORIES = ['RPG & Fantasy', 'Sci-Fi & Cyber', 'Casual & Cozy', 'Modern & Minimal'];
+  // fields: name, category, base, accent, border, highlight, shadow, text, bw, corner, cornerSize, bevel, glow, shadowSize, pixel, texture, texAmount, glass, header, ornament
+  var THEME_ROWS = [
+    ['Pixel RPG Classic', 0, '#2b3f8c', '#f8d24a', '#f4f0dc', '#ffffff', '#0b1230', '#ffffff', 3, 'step', 3, 1, 0, 0, true, 'none', 0, false, false, 'none'],
+    ['Dark Souls Stone', 0, '#3a3834', '#9c8a5a', '#1d1c1a', '#7a756b', '#0a0a09', '#d8d0c0', 3, 'chamfer', 6, 2, 0, 3, false, 'stone', 55, false, false, 'rivet'],
+    ['Cozy Parchment', 0, '#e9d7ad', '#a8703a', '#7a4f28', '#fff6dc', '#4a2f18', '#4a2f18', 3, 'round', 8, 2, 0, 3, false, 'paper', 45, false, true, 'none'],
+    ['Wooden Tavern', 0, '#7a4a26', '#e0a94a', '#3d2412', '#b5763f', '#1c0f06', '#fff0d0', 4, 'chamfer', 5, 3, 0, 4, false, 'wood', 60, false, true, 'rivet'],
+    ['Royal Gold Trim', 0, '#3b1230', '#e6be55', '#e6be55', '#fff1b8', '#12040e', '#fff4d6', 3, 'round', 6, 2, 2, 3, false, 'none', 0, false, true, 'gem'],
+    ['Arcane Rune', 0, '#1c1638', '#9a6cff', '#5b46a8', '#d8c8ff', '#07050f', '#efe8ff', 2, 'chamfer', 8, 2, 5, 3, false, 'stars', 60, false, false, 'rune'],
+    ['Neon Cyber HUD', 1, '#0b1020', '#00f0ff', '#00f0ff', '#9dffff', '#000000', '#d8feff', 2, 'chamfer', 10, 1, 5, 0, false, 'scanlines', 30, true, false, 'none'],
+    ['Tactical Military', 1, '#3c4433', '#d0a13a', '#1f241a', '#6d765c', '#0b0d08', '#e6e2c8', 3, 'chamfer', 6, 2, 0, 3, false, 'hatch', 35, false, false, 'rivet'],
+    ['Holo Glass', 1, '#123048', '#6fe3ff', '#a8f0ff', '#ffffff', '#03101a', '#e8fbff', 2, 'round', 10, 1, 4, 2, false, 'scanlines', 18, true, false, 'none'],
+    ['Space Station Steel', 1, '#6c7680', '#3aa0ff', '#2c333a', '#c2cbd3', '#15191d', '#f0f4f8', 3, 'chamfer', 5, 3, 0, 3, false, 'brushed', 40, false, true, 'rivet'],
+    ['Retro CRT Terminal', 1, '#03140a', '#33ff66', '#33ff66', '#aaffbb', '#000000', '#66ff88', 2, 'square', 0, 0, 3, 0, true, 'scanlines', 50, false, false, 'none'],
+    ['Mecha Amber', 1, '#2a2016', '#ffb020', '#ff9a10', '#ffe0a0', '#0a0704', '#ffe8c0', 2, 'chamfer', 8, 2, 4, 2, false, 'hatch', 25, false, false, 'none'],
+    ['Candy Pop', 2, '#ff7eb6', '#ffe066', '#ffffff', '#ffffff', '#b0306a', '#ffffff', 4, 'round', 14, 3, 0, 3, false, 'dots', 45, false, false, 'none'],
+    ['Pastel Cloud', 2, '#dcd2ff', '#ffb3d9', '#ffffff', '#ffffff', '#8a7cc0', '#4a3f78', 3, 'round', 16, 2, 0, 4, false, 'none', 0, false, false, 'none'],
+    ['Paper Craft', 2, '#fbf6ea', '#ef6f6c', '#d8cfbc', '#ffffff', '#8c8474', '#3e3a33', 2, 'round', 4, 1, 0, 5, false, 'paper', 50, false, false, 'none'],
+    ['Forest Leaf', 2, '#4f7f3a', '#d8e88a', '#2c4a20', '#8fbf62', '#14240d', '#f4ffe0', 3, 'round', 10, 3, 0, 3, false, 'leaf', 45, false, false, 'leaf'],
+    ['Ocean Bubble', 2, '#3aa7d8', '#b8f0ff', '#e6fbff', '#ffffff', '#13527a', '#ffffff', 3, 'round', 14, 3, 3, 3, false, 'bubbles', 55, false, false, 'none'],
+    ['Warm Cafe', 2, '#6b4632', '#f2c38b', '#3e261a', '#9a6a4c', '#1c0f08', '#fff1dc', 3, 'round', 8, 2, 0, 3, false, 'grain', 25, false, true, 'none'],
+    ['Clean Flat Dark', 3, '#2a2d34', '#4c8dff', '#3a3e48', '#3a3e48', '#000000', '#f0f2f5', 1, 'round', 6, 0, 0, 2, false, 'none', 0, false, false, 'none'],
+    ['Clean Flat Light', 3, '#ffffff', '#2f6fed', '#d8dce3', '#ffffff', '#000000', '#1d2129', 1, 'round', 6, 0, 0, 2, false, 'none', 0, false, false, 'none'],
+    ['Frosted Glass', 3, '#e8eef8', '#7aa2ff', '#ffffff', '#ffffff', '#20304a', '#1b2433', 1, 'round', 12, 1, 2, 3, false, 'none', 0, true, false, 'none'],
+    ['High-Contrast Accessibility', 3, '#000000', '#ffe600', '#ffffff', '#ffffff', '#000000', '#ffffff', 3, 'square', 0, 0, 0, 0, false, 'none', 0, false, false, 'none'],
+    ['Brutalist Mono', 3, '#f2f2f2', '#ff3b1f', '#000000', '#ffffff', '#000000', '#000000', 4, 'square', 0, 0, 0, 6, false, 'none', 0, false, false, 'none'],
+    ['Ink Sketch', 3, '#fbfaf5', '#2b2b2b', '#1a1a1a', '#ffffff', '#555555', '#1a1a1a', 2, 'round', 5, 0, 0, 0, false, 'sketch', 70, false, false, 'none']
+  ];
+  var THEMES = THEME_ROWS.map(function (r, i) {
+    return {
+      index: i, name: r[0], category: CATEGORIES[r[1]],
+      base: r[2], accent: r[3], border: r[4], highlight: r[5], shadow: r[6], text: r[7],
+      borderWidth: r[8], corner: r[9], cornerSize: r[10], bevel: r[11], innerGlow: r[12], shadowSize: r[13],
+      pixel: r[14], texture: r[15], textureAmount: r[16], glass: r[17], header: r[18], ornament: r[19],
+      seed: 1337 + i * 101
+    };
+  });
+
+  var CORNERS = ['round', 'chamfer', 'step', 'square'];
+  var TEXTURES = ['none', 'grain', 'scanlines', 'hatch', 'wood', 'stone', 'paper', 'dots', 'brushed', 'stars', 'bubbles', 'leaf', 'sketch'];
+  var COLOR_KEYS = ['base', 'accent', 'border', 'highlight', 'shadow', 'text'];
+
+  function themeByName(name) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].name.toLowerCase() === String(name).toLowerCase()) return i;
+    return -1;
+  }
+  function cloneTheme(t) { return JSON.parse(JSON.stringify(t)); }
+  function defaultRecipe(themeIndex) {
+    var t = cloneTheme(THEMES[themeIndex || 0]);
+    return {
+      format: 'sliceloom-uikit', version: 1, generator: 'SliceLoom UI 1.0.0',
+      name: t.name, theme: t.name, category: t.category,
+      base: t.base, accent: t.accent, border: t.border, highlight: t.highlight, shadow: t.shadow, text: t.text,
+      borderWidth: t.borderWidth, corner: t.corner, cornerSize: t.cornerSize, bevel: t.bevel,
+      innerGlow: t.innerGlow, shadowSize: t.shadowSize, pixel: t.pixel, texture: t.texture,
+      textureAmount: t.textureAmount, glass: t.glass, header: t.header, ornament: t.ornament, seed: t.seed
+    };
+  }
+  function sanitizeRecipe(o) {
+    var idx = typeof o.theme === 'string' ? themeByName(o.theme) : -1;
+    var r = defaultRecipe(idx >= 0 ? idx : 0);
+    if (typeof o.name === 'string' && o.name.trim()) r.name = o.name.trim().slice(0, 64);
+    if (typeof o.theme === 'string' && o.theme.trim()) r.theme = o.theme.trim().slice(0, 64);
+    COLOR_KEYS.forEach(function (k) { if (typeof o[k] === 'string' && /^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(o[k].trim())) r[k] = rgbToHex(hexToRgb(o[k])); });
+    if (o.borderWidth != null && isFinite(+o.borderWidth)) r.borderWidth = clampi(+o.borderWidth, 1, 8);
+    if (o.cornerSize != null && isFinite(+o.cornerSize)) r.cornerSize = clampi(+o.cornerSize, 0, 24);
+    if (o.bevel != null && isFinite(+o.bevel)) r.bevel = clampi(+o.bevel, 0, 6);
+    if (o.innerGlow != null && isFinite(+o.innerGlow)) r.innerGlow = clampi(+o.innerGlow, 0, 10);
+    if (o.shadowSize != null && isFinite(+o.shadowSize)) r.shadowSize = clampi(+o.shadowSize, 0, 10);
+    if (o.textureAmount != null && isFinite(+o.textureAmount)) r.textureAmount = clampi(+o.textureAmount, 0, 100);
+    if (o.seed != null && isFinite(+o.seed)) r.seed = clampi(+o.seed, -2147483647, 2147483647);
+    if (CORNERS.indexOf(o.corner) >= 0) r.corner = o.corner;
+    if (TEXTURES.indexOf(o.texture) >= 0) r.texture = o.texture;
+    if (['none', 'rivet', 'gem', 'rune', 'leaf'].indexOf(o.ornament) >= 0) r.ornament = o.ornament;
+    ['pixel', 'glass', 'header'].forEach(function (k) { if (typeof o[k] === 'boolean') r[k] = o[k]; });
+    if (r.corner === 'square') r.cornerSize = 0;
+    var ci = THEMES.map(function (t) { return t.category; }).indexOf(o.category);
+    r.category = ci >= 0 ? o.category : (idx >= 0 ? THEMES[idx].category : 'Custom');
+    return r;
+  }
+  var RECIPE_ORDER = ['format', 'version', 'generator', 'name', 'theme', 'category', 'base', 'accent', 'border', 'highlight', 'shadow', 'text',
+    'borderWidth', 'corner', 'cornerSize', 'bevel', 'innerGlow', 'shadowSize', 'pixel', 'texture', 'textureAmount', 'glass', 'header', 'ornament', 'seed'];
+  function recipeToJson(r) {
+    var o = sanitizeRecipe(r);
+    var lines = RECIPE_ORDER.map(function (k) { return '  ' + JSON.stringify(k) + ': ' + JSON.stringify(o[k]); });
+    return '{\n' + lines.join(',\n') + '\n}\n';
+  }
+  function recipeFromJson(text) {
+    var o = JSON.parse(text);
+    if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('Recipe must be a JSON object');
+    return sanitizeRecipe(o);
+  }
+
+  // ---------- canvas ----------
+  function Canvas(w, h) { this.w = w; this.h = h; this.d = new Uint8ClampedArray(w * h * 4); }
+  function blendPx(cv, x, y, c, a) {
+    if (a <= 0 || x < 0 || y < 0 || x >= cv.w || y >= cv.h) return;
+    if (a > 1) a = 1;
+    var i = (y * cv.w + x) * 4, da = cv.d[i + 3] / 255;
+    var oa = a + da * (1 - a);
+    if (oa <= 0) return;
+    for (var k = 0; k < 3; k++) cv.d[i + k] = Math.round((c[k] * a + cv.d[i + k] * da * (1 - a)) / oa);
+    cv.d[i + 3] = Math.round(oa * 255);
+  }
+  function copyRect(src, sx, sy, w, h, dst, dx, dy) {
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var si = ((sy + y) * src.w + sx + x) * 4, di = ((dy + y) * dst.w + dx + x) * 4;
+      dst.d[di] = src.d[si]; dst.d[di + 1] = src.d[si + 1]; dst.d[di + 2] = src.d[si + 2]; dst.d[di + 3] = src.d[si + 3];
+    }
+  }
+
+  // ---------- shapes (SDF, pixel units) ----------
+  function shapeSDF(kind, px, py, s) {
+    var cx = (s.x0 + s.x1) / 2, cy = (s.y0 + s.y1) / 2;
+    var hx = (s.x1 - s.x0) / 2, hy = (s.y1 - s.y0) / 2;
+    var qx = Math.abs(px - cx) - hx, qy = Math.abs(py - cy) - hy;
+    var c = Math.max(0, Math.min(s.c, hx, hy));
+    if (kind === 'ellipse') {
+      var a = Math.max(hx, 0.5), b = Math.max(hy, 0.5);
+      var k0 = Math.sqrt((px - cx) * (px - cx) / (a * a) + (py - cy) * (py - cy) / (b * b));
+      var k1 = Math.sqrt((px - cx) * (px - cx) / (a * a * a * a) + (py - cy) * (py - cy) / (b * b * b * b));
+      return k1 === 0 ? -Math.min(a, b) : k0 * (k0 - 1) / k1;
+    }
+    if (kind === 'chamfer') { var m = Math.max(qx, qy); return Math.max(m, (qx + qy + c) * 0.7071067811865476); }
+    var r = kind === 'round' ? c : 0;
+    var ox = Math.max(qx + r, 0), oy = Math.max(qy + r, 0);
+    return Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx + r, qy + r), 0) - r;
+  }
+  function coverageAt(kind, x, y, s, P, step) {
+    if (kind === 'step' && step > 0) {
+      var st = step;
+      var dl = x - s.x0, dr = s.x1 - x, dt = y - s.y0, db = s.y1 - y;
+      var dx = Math.min(dl, dr), dy = Math.min(dt, db);
+      if (dx < st && dy < st) {
+        var ix = Math.floor(dx / P), iy = Math.floor(dy / P), n = Math.round(st / P);
+        if (ix + iy < n) return 0;
+      }
+    }
+    var d = shapeSDF(kind === 'step' ? 'square' : kind, x + 0.5, y + 0.5, s);
+    return clamp(0.5 - d, 0, 1);
+  }
+
+  // ---------- texture fields (return additive luminance offset, roughly -1..1) ----------
+  function vnoise(x, y, cell, s) {
+    var gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    var fx = x / cell - gx, fy = y / cell - gy;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var a = hash01(gx, gy, s), b = hash01(gx + 1, gy, s), c = hash01(gx, gy + 1, s), d = hash01(gx + 1, gy + 1, s);
+    return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+  }
+  function texOffset(kind, x, y, P, seed, shape) {
+    var px = x / P, py = y / P; // 1x-pixel coordinates
+    switch (kind) {
+      case 'grain': return hash01(x, y, seed) - 0.5;
+      case 'scanlines': return ((y % (2 * P)) < P) ? -0.9 : 0.25;
+      case 'hatch': return (((x + y) % (4 * P)) < P) ? -0.8 : 0.05;
+      case 'wood': {
+        var wob = vnoise(x, y / 6, 6 * P, seed) * 3;
+        var band = Math.sin((py + wob) * 1.9 + vnoise(x / 3, y, 10 * P, seed + 7) * 2.0);
+        var fine = hash01(Math.floor(px / 12), y, seed + 3) - 0.5;
+        return band * 0.55 + fine * 0.5;
+      }
+      case 'stone': {
+        var n = vnoise(x, y, 5 * P, seed) * 0.6 + vnoise(x, y, 2 * P, seed + 1) * 0.4;
+        var crack = Math.abs(vnoise(x, y, 9 * P, seed + 5) - 0.5) < 0.025 ? -0.8 : 0;
+        return (n - 0.5) * 1.4 + crack;
+      }
+      case 'paper': return (vnoise(x, y, 2 * P, seed) - 0.5) * 0.9 + (hash01(x, y, seed + 9) - 0.5) * 0.6;
+      case 'dots': {
+        var cxd = ((px % 8) + 8) % 8 - 4, cyd = ((py % 8) + 8) % 8 - 4;
+        return (cxd * cxd + cyd * cyd < 3.2) ? 0.9 : -0.05;
+      }
+      case 'brushed': return (hash01(0, y, seed) - 0.5) * 1.1 + (hash01(Math.floor(px / 9), y, seed + 2) - 0.5) * 0.3;
+      case 'stars': {
+        var h = hash01(x, y, seed + 11);
+        if (h > 0.992) return 1.6;
+        return (vnoise(x, y, 12 * P, seed) - 0.5) * 0.5;
+      }
+      case 'bubbles': {
+        var cell = 11;
+        var gx = Math.floor(px / cell), gy = Math.floor(py / cell);
+        var best = 0;
+        for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) {
+          var bx = (gx + i + 0.2 + 0.6 * hash01(gx + i, gy + j, seed)) * cell;
+          var by = (gy + j + 0.2 + 0.6 * hash01(gx + i, gy + j, seed + 4)) * cell;
+          var rad = 1.6 + 2.4 * hash01(gx + i, gy + j, seed + 8);
+          var dd = Math.sqrt((px - bx) * (px - bx) + (py - by) * (py - by));
+          if (dd < rad && dd > rad - 1.1) best = Math.max(best, 0.9);
+          else if (dd <= rad - 1.1) best = Math.max(best, 0.12);
+        }
+        return best;
+      }
+      case 'leaf': {
+        var u = px / 7, v = py / 7;
+        var fu = u - Math.floor(u) - 0.5, fv = v - Math.floor(v) - 0.5;
+        var vein = Math.abs(fu + fv) < 0.08 ? 0.6 : 0;
+        return (vnoise(x, y, 4 * P, seed) - 0.5) * 1.0 + vein;
+      }
+      case 'sketch': {
+        var wob2 = Math.floor(vnoise(x, y, 3 * P, seed) * 3) - 1;
+        return { sketch: true, wobble: wob2 };
+      }
+      default: return 0;
+    }
+  }
+
+  // ---------- element catalogue ----------
+  // key, file stem, label, group
+  var ELEMENTS = [
+    ['panel', 'panel', 'Panel'],
+    ['button_normal', 'button_normal', 'Button - Normal'],
+    ['button_hover', 'button_hover', 'Button - Hover'],
+    ['button_pressed', 'button_pressed', 'Button - Pressed'],
+    ['button_disabled', 'button_disabled', 'Button - Disabled'],
+    ['progress_frame', 'progress_frame', 'Progress Bar - Frame'],
+    ['progress_fill', 'progress_fill', 'Progress Bar - Fill'],
+    ['slot', 'inventory_slot', 'Inventory Slot'],
+    ['slot_selected', 'inventory_slot_selected', 'Inventory Slot - Selected'],
+    ['toggle_off', 'toggle_off', 'Toggle - Unchecked'],
+    ['toggle_on', 'toggle_on', 'Toggle - Checked'],
+    ['slider_track', 'slider_track', 'Slider - Track'],
+    ['slider_handle', 'slider_handle', 'Slider - Handle'],
+    ['badge', 'badge', 'Badge / Tag'],
+    ['tooltip', 'tooltip', 'Tooltip']
+  ];
+  var SHEETS = [['button_sheet_1x4', 'Button Sheet 1x4'], ['button_sheet_2x2', 'Button Sheet 2x2']];
+  var ELEMENT_TYPES = ['Panel', 'Button', 'ProgressBar', 'InventorySlot', 'ToggleCheckbox', 'SliderTrack & SliderHandle', 'Badge', 'Tooltip'];
+
+  function dims(key, P) {
+    var t = {
+      panel: [96, 80], button: [96, 40], progress_frame: [128, 24], progress_fill: [120, 16],
+      slot: [48, 48], toggle: [32, 32], slider_track: [128, 16], slider_handle: [24, 32], badge: [64, 28], tooltip: [96, 48]
+    };
+    var k = key.indexOf('button') === 0 && key.indexOf('sheet') < 0 ? 'button' : (key.indexOf('slot') === 0 ? 'slot' : (key.indexOf('toggle') === 0 ? 'toggle' : key));
+    return [t[k][0] * P, t[k][1] * P];
+  }
+
+  function resolve(r) {
+    var o = sanitizeRecipe(r);
+    var c = {};
+    COLOR_KEYS.forEach(function (k) { c[k] = hexToRgb(o[k]); });
+    if (o.pixel) {
+      COLOR_KEYS.forEach(function (k) { c[k] = c[k].map(function (v) { return Math.round(v / 17) * 17; }); });
+    }
+    o.c = c;
+    return o;
+  }
+
+  // Draw a framed box into canvas. opts: state, kind, header, ornament, fillOverride, noShadow, sunken, bw override
+  function drawFrame(cv, s, kind, step, P, R, o) {
+    o = o || {};
+    var c = R.c;
+    var bw = (o.bw != null ? o.bw : R.borderWidth) * P;
+    var bevel = R.bevel * P;
+    var glow = R.innerGlow * P;
+    var shadowSize = o.noShadow ? 0 : R.shadowSize * P;
+    var state = o.state || 'normal';
+    var pixel = R.pixel;
+    var base = o.fill || c.base, border = c.border, accent = c.accent, hi = c.highlight, sh = c.shadow;
+    var borderCol = border;
+    if (state === 'hover') { base = mix(mix(base, accent, 0.28), WHITE, 0.12); borderCol = mix(border, accent, 0.85); }
+    if (state === 'pressed') { base = mix(base, BLACK, 0.28); borderCol = mix(border, BLACK, 0.3); }
+    if (state === 'selected') { borderCol = accent; }
+    var alphaBase = R.glass && !o.opaque ? 0.74 : 1;
+    var alphaBorder = R.glass && !o.opaque ? 0.92 : 1;
+    var disabled = state === 'disabled';
+    var inv = state === 'pressed' || !!o.sunken;
+    var seed = R.seed | 0;
+    var pressedShift = state === 'pressed' ? P : 0;
+    var amt = R.textureAmount / 100;
+    var texKind = R.texture;
+    var topEdgeMax = glow + bevel + 2 * P;
+
+    for (var y = 0; y < cv.h; y++) {
+      for (var x = 0; x < cv.w; x++) {
+        // shadow
+        if (shadowSize > 0) {
+          var sd = shapeSDF(kind === 'step' ? 'square' : kind, x + 0.5 - P * 0.5, y + 0.5 - P, s);
+          var covS = clamp(0.5 - sd, 0, 1);
+          if (covS > 0) {
+            var outside = Math.max(0, sd);
+            var fall = clamp(1 - outside / (shadowSize + P), 0, 1);
+            var sa = 0.55 * fall * covS;
+            if (pixel) sa = (covS >= 0.5 && fall > 0.35) ? 0.6 : 0;
+            blendPx(cv, x, y, sh, sa);
+          }
+        }
+        var cov = coverageAt(kind, x, y, s, P, step);
+        if (pixel) cov = cov >= 0.5 ? 1 : 0;
+        if (cov <= 0) continue;
+        var d = -shapeSDF(kind === 'step' ? 'square' : kind, x + 0.5, y + 0.5, s); // depth inside
+        if (kind === 'step' && step > 0 && d < 0) d = 0;
+        var col, a;
+        if (d < bw) {
+          col = borderCol; a = alphaBorder;
+          // bevel on border: top-left lit
+          if (bevel > 0 && d < Math.max(P, bevel * 0.5)) {
+            var litB = (x + 0.5 - s.x0) + (y + 0.5 - s.y0) < ((s.x1 - s.x0) + (s.y1 - s.y0)) / 2;
+            col = mix(col, litB !== inv ? hi : sh, 0.35);
+          }
+          if (state === 'selected') col = mix(col, hi, 0.25);
+        } else {
+          col = base; a = alphaBase;
+          var di = d - bw; // depth inside the fill
+          // vertical gradient for body depth
+          var gy = (y - s.y0) / Math.max(1, s.y1 - s.y0);
+          col = mix(col, inv ? BLACK : WHITE, inv ? gy * 0.10 : (1 - gy) * 0.08);
+          // texture
+          if (texKind !== 'none' && amt > 0) {
+            var to = texOffset(texKind, x, y, P, seed, s);
+            if (to && to.sketch) {
+              // handled later via border wobble; fill gets faint paper grain
+              col = mix(col, BLACK, Math.max(0, hash01(x, y, seed) - 0.7) * 0.25 * amt);
+            } else if (typeof to === 'number') {
+              var strength = to * amt * 0.45;
+              col = strength >= 0 ? mix(col, WHITE, Math.min(1, strength)) : mix(col, BLACK, Math.min(1, -strength));
+            }
+          }
+          // header bar (panel)
+          if (o.header && y + 0.5 < o.headerBottom) {
+            var hcol = mix(base, accent, 0.55);
+            if (state === 'hover') hcol = mix(hcol, WHITE, 0.1);
+            var hg = (y - s.y0) / Math.max(1, o.headerBottom - s.y0);
+            hcol = mix(hcol, WHITE, (1 - hg) * 0.12);
+            col = hcol;
+            if (o.headerBottom - (y + 0.5) < Math.max(P, bw * 0.5)) col = mix(borderCol, BLACK, 0.1);
+          }
+          // inner glow
+          if (glow > 0 && di < glow) {
+            var gt = 1 - di / glow;
+            col = mix(col, state === 'selected' ? hi : accent, gt * gt * 0.75);
+          }
+          // bevel
+          if (bevel > 0 && di < bevel) {
+            var dTop = (y + 0.5) - (s.y0 + bw), dLeft = (x + 0.5) - (s.x0 + bw);
+            var dBot = (s.y1 - bw) - (y + 0.5), dRight = (s.x1 - bw) - (x + 0.5);
+            var nearTL = Math.min(dTop, dLeft), nearBR = Math.min(dBot, dRight);
+            var depth = Math.min(nearTL, nearBR);
+            var f = clamp(1 - depth / bevel, 0, 1) * 0.6;
+            var isTL = nearTL <= nearBR;
+            if (inv) isTL = !isTL;
+            col = isTL ? mix(col, hi, f) : mix(col, sh, f);
+          }
+          if (pressedShift && di < bevel + P) { /* pressed faces already inverted */ }
+        }
+        if (disabled) { col = mix(gray(col), [128, 128, 128], 0.25); a *= 0.8; }
+        blendPx(cv, x, y, col, cov * a);
+      }
+    }
+  }
+
+  function drawOrnaments(cv, s, P, R, kind) {
+    var orn = R.ornament;
+    if (orn === 'none') return;
+    var inset = (R.borderWidth + 3) * P + Math.min(R.cornerSize, 4) * P * 0.5;
+    var pts = [[s.x0 + inset, s.y0 + inset], [s.x1 - inset, s.y0 + inset], [s.x0 + inset, s.y1 - inset], [s.x1 - inset, s.y1 - inset]];
+    var c = R.c;
+    for (var p = 0; p < 4; p++) {
+      var cx = pts[p][0], cy = pts[p][1], rad = 2.2 * P;
+      for (var y = Math.floor(cy - rad - 2 * P); y <= Math.ceil(cy + rad + 2 * P); y++) {
+        for (var x = Math.floor(cx - rad - 2 * P); x <= Math.ceil(cx + rad + 2 * P); x++) {
+          var dx = x + 0.5 - cx, dy = y + 0.5 - cy, dd = Math.sqrt(dx * dx + dy * dy), cov = 0, col = c.accent;
+          if (orn === 'rivet') {
+            cov = clamp(rad + 0.5 - dd, 0, 1);
+            if (dx + dy < -rad * 0.3) col = mix(c.accent, WHITE, 0.45); else if (dx + dy > rad * 0.5) col = mix(c.accent, BLACK, 0.35);
+          } else if (orn === 'gem') {
+            var md = Math.abs(dx) + Math.abs(dy);
+            cov = clamp(rad * 1.2 + 0.5 - md, 0, 1);
+            col = dy < 0 ? mix(c.accent, WHITE, 0.35) : c.accent;
+          } else if (orn === 'rune') {
+            var ad = Math.abs(Math.abs(dx) - Math.abs(dy));
+            var m2 = Math.max(Math.abs(dx), Math.abs(dy));
+            cov = (m2 < rad * 1.3 && (ad < 0.55 * P || Math.abs(dx) < 0.45 * P)) ? 1 : 0;
+            col = mix(c.accent, WHITE, 0.3);
+          } else if (orn === 'leaf') {
+            var lx = dx * 0.7071 + dy * 0.7071, ly = -dx * 0.7071 + dy * 0.7071;
+            cov = clamp(1 - ((lx / (rad * 1.4)) * (lx / (rad * 1.4)) + (ly / (rad * 0.7)) * (ly / (rad * 0.7))), 0, 1) > 0 ? 1 : 0;
+            col = mix(c.accent, c.highlight, 0.3);
+          }
+          if (R.pixel) cov = cov >= 0.5 ? 1 : 0;
+          blendPx(cv, x, y, col, cov);
+        }
+      }
+    }
+  }
+
+  function drawCheck(cv, s, P, R) {
+    var cx = (s.x0 + s.x1) / 2, cy = (s.y0 + s.y1) / 2;
+    var a = [-5 * P, 0], b = [-1.5 * P, 3.5 * P], d = [5.5 * P, -4 * P];
+    var th = 1.6 * P;
+    var col = R.pixel ? R.c.accent : mix(R.c.accent, WHITE, lum(R.c.base) < 0.3 ? 0.15 : 0);
+    function segDist(px, py, p, q) {
+      var vx = q[0] - p[0], vy = q[1] - p[1], wx = px - p[0], wy = py - p[1];
+      var t = clamp((wx * vx + wy * vy) / (vx * vx + vy * vy), 0, 1);
+      var ex = wx - vx * t, ey = wy - vy * t;
+      return Math.sqrt(ex * ex + ey * ey);
+    }
+    for (var y = Math.floor(s.y0); y < Math.ceil(s.y1); y++) for (var x = Math.floor(s.x0); x < Math.ceil(s.x1); x++) {
+      var px = x + 0.5 - cx, py = y + 0.5 - cy;
+      var dd = Math.min(segDist(px, py, a, b), segDist(px, py, b, d));
+      var cov = clamp(th - dd + 0.5, 0, 1);
+      if (R.pixel) cov = cov >= 0.5 ? 1 : 0;
+      blendPx(cv, x, y, col, cov);
+    }
+  }
+
+  function drawGrip(cv, s, P, R) {
+    var cx = Math.round((s.x0 + s.x1) / 2), cy = (s.y0 + s.y1) / 2;
+    var col = mix(R.c.border, lum(R.c.base) > 0.5 ? BLACK : WHITE, 0.35);
+    for (var k = -1; k <= 1; k++) {
+      var gx = cx + k * 3 * P;
+      for (var y = Math.round(cy - 5 * P); y < Math.round(cy + 5 * P); y++)
+        for (var x = gx - P; x < gx; x++) blendPx(cv, x, y, col, 0.85);
+    }
+  }
+
+  // ---------- element rendering ----------
+  // Padding for the drop shadow, capped so thin elements (e.g. 16px slider tracks) always keep a visible body.
+  function padFor(R, P, W, H) { return Math.min(Math.max(R.shadowSize > 0 ? (R.shadowSize + 2) * P : P, P), Math.max(P, Math.floor(Math.min(W, H) * 0.25))); }
+
+  function renderElement(recipe, key, scale) {
+    var R = resolve(recipe);
+    var P = clampi(scale || 1, 1, 4);
+    var wh = dims(key, P), W = wh[0], H = wh[1];
+    var cv = new Canvas(W, H);
+    var kind = R.corner === 'step' ? 'step' : R.corner;
+    var step = R.corner === 'step' ? R.cornerSize * P : 0;
+    var cs = kind === 'square' ? 0 : R.cornerSize;
+    var state = 'normal', pad, s, L, Rr, T, B, headerH = 0, ornaments = false;
+    var meta = { key: key, scale: P };
+
+    if (key === 'panel') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: cs * P };
+      if (R.header) headerH = 18 * P;
+      drawFrame(cv, s, kind, step, P, R, { header: R.header, headerBottom: s.y0 + headerH });
+      if (R.ornament !== 'none') { drawOrnaments(cv, s, P, R); ornaments = true; }
+    } else if (key.indexOf('button_') === 0 && key.indexOf('sheet') < 0) {
+      state = key.slice(7);
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: cs * P };
+      drawFrame(cv, s, kind, step, P, R, { state: state });
+    } else if (key === 'progress_frame') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: Math.min(cs, 8) * P };
+      drawFrame(cv, s, kind, step ? Math.min(step, 3 * P) : 0, P, R, { sunken: true, bw: Math.max(1, R.borderWidth - 1) , fill: mix(R.c.base, BLACK, 0.45), opaque: true });
+    } else if (key === 'progress_fill') {
+      pad = P;
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: Math.min(cs, 6) * P };
+      var fk = kind === 'step' ? 'step' : (kind === 'square' ? 'square' : kind);
+      drawFrame(cv, s, fk, kind === 'step' ? Math.min(step, 2 * P) : 0, P, R, { noShadow: true, bw: 1, fill: R.c.accent, opaque: true });
+      // glossy top stripe
+      var inset = 3 * P;
+      for (var y = Math.round(s.y0 + 2 * P); y < Math.round(s.y0 + 2 * P + Math.max(P, 2 * P)); y++)
+        for (var x = Math.round(s.x0 + inset); x < Math.round(s.x1 - inset); x++) blendPx(cv, x, y, WHITE, R.pixel ? 0.35 : 0.32);
+    } else if (key === 'slot' || key === 'slot_selected') {
+      state = key === 'slot_selected' ? 'selected' : 'normal';
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: Math.min(cs, 8) * P };
+      drawFrame(cv, s, kind, step ? Math.min(step, 3 * P) : 0, P, R, { state: state, sunken: state !== 'selected', fill: mix(R.c.base, BLACK, 0.3) });
+      if (state === 'selected') {
+        // outer accent ring
+        for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+          var sdOut = shapeSDF(kind === 'step' ? 'square' : kind, xx + 0.5, yy + 0.5, s);
+          var ring = sdOut >= -0.5 && sdOut < 1.5 * P ? clamp(1.5 * P - sdOut, 0, 1) * clamp(sdOut + 1, 0, 1) : 0;
+          if (R.pixel) ring = (sdOut >= 0 && sdOut < 2 * P) ? 1 : 0;
+          blendPx(cv, xx, yy, mix(R.c.accent, WHITE, 0.2), ring * 0.9);
+        }
+      }
+    } else if (key === 'toggle_off' || key === 'toggle_on') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: Math.min(cs, 6) * P };
+      drawFrame(cv, s, kind, step ? Math.min(step, 3 * P) : 0, P, R, { sunken: true, fill: key === 'toggle_on' ? mix(R.c.base, R.c.accent, 0.25) : mix(R.c.base, BLACK, 0.3) });
+      if (key === 'toggle_on') drawCheck(cv, s, P, R);
+    } else if (key === 'slider_track') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: (H - 2 * pad) / 2 };
+      drawFrame(cv, s, 'round', 0, P, R, { sunken: true, bw: Math.max(1, R.borderWidth - 1), fill: mix(R.c.base, BLACK, 0.45) });
+    } else if (key === 'slider_handle') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: Math.min(cs, 6) * P };
+      drawFrame(cv, s, kind === 'square' ? 'round' : kind, step ? Math.min(step, 2 * P) : 0, P, R, { fill: mix(R.c.base, R.c.accent, 0.35) });
+      drawGrip(cv, s, P, R);
+    } else if (key === 'badge') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: (H - 2 * pad) / 2 };
+      var bk = R.pixel || R.corner === 'square' || R.corner === 'chamfer' || R.corner === 'step' ? (R.corner === 'chamfer' ? 'chamfer' : (R.corner === 'step' ? 'step' : 'square')) : 'round';
+      if (bk === 'chamfer' || bk === 'step') s.c = Math.min(cs, 5) * P;
+      drawFrame(cv, s, bk, bk === 'step' ? Math.min(step || 2 * P, 2 * P) : 0, P, R, { bw: Math.max(1, R.borderWidth - 1), fill: R.c.accent });
+    } else if (key === 'tooltip') {
+      pad = padFor(R, P, W, H);
+      s = { x0: pad, y0: pad, x1: W - pad, y1: H - pad, c: Math.min(cs, 8) * P };
+      drawFrame(cv, s, kind, step ? Math.min(step, 3 * P) : 0, P, R, { bw: Math.max(1, R.borderWidth - 1) });
+    } else {
+      throw new Error('Unknown element ' + key);
+    }
+
+    // ---------- 9-slice safe borders ----------
+    var cornerExt = (kind === 'square' ? 0 : cs * P);
+    if (key === 'slider_track' || (key === 'badge' && !(R.pixel || R.corner === 'square' || R.corner === 'chamfer' || R.corner === 'step'))) cornerExt = Math.ceil((s.y1 - s.y0) / 2);
+    if (key === 'badge') cornerExt = Math.max(cornerExt, Math.ceil(Math.min(s.c, (s.y1 - s.y0) / 2)));
+    var bwPix = (R.borderWidth) * P;
+    var fx = Math.ceil(s.x0) + cornerExt + bwPix + P;
+    var fy = Math.ceil(s.y0) + cornerExt + bwPix + P;
+    var fxr = Math.ceil(W - s.x1) + cornerExt + bwPix + P;
+    var byb = Math.ceil(H - s.y1) + cornerExt + bwPix + P;
+    if (ornaments) { var ornPad = (R.borderWidth + 7) * P; fx = Math.max(fx, Math.ceil(s.x0) + ornPad); fxr = Math.max(fxr, Math.ceil(W - s.x1) + ornPad); fy = Math.max(fy, Math.ceil(s.y0) + ornPad); byb = Math.max(byb, Math.ceil(H - s.y1) + ornPad); }
+    if (headerH) fy = Math.max(fy, Math.ceil(s.y0 + headerH) + bwPix + P);
+    L = fx; Rr = fxr; T = fy; B = byb;
+    // clamp so a stretchable centre of at least 2*P remains (never expected to trigger)
+    if (L + Rr > W - 2 * P) { var over = L + Rr - (W - 2 * P); L -= Math.ceil(over / 2); Rr -= Math.floor(over / 2); }
+    if (T + B > H - 2 * P) { var over2 = T + B - (H - 2 * P); T -= Math.ceil(over2 / 2); B -= Math.floor(over2 / 2); }
+    L = Math.max(1, L); Rr = Math.max(1, Rr); T = Math.max(1, T); B = Math.max(1, B);
+    meta.width = W; meta.height = H; meta.border = { left: L, bottom: B, right: Rr, top: T };
+    meta.state = state;
+    return { canvas: cv, width: W, height: H, border: meta.border, key: key, scale: P };
+  }
+
+  function makeSheet(recipe, layout, scale) {
+    var P = clampi(scale || 1, 1, 4);
+    var states = ['button_normal', 'button_hover', 'button_pressed', 'button_disabled'];
+    var parts = states.map(function (k) { return renderElement(recipe, k, P); });
+    var cw = parts[0].width, ch = parts[0].height;
+    var cols = layout === '2x2' ? 2 : 4, rows = layout === '2x2' ? 2 : 1;
+    var cv = new Canvas(cw * cols, ch * rows);
+    var cells = [];
+    for (var i = 0; i < 4; i++) {
+      var cx = (i % cols) * cw, cy = Math.floor(i / cols) * ch;
+      copyRect(parts[i].canvas, 0, 0, cw, ch, cv, cx, cy);
+      cells.push({ name: states[i], state: states[i].slice(7), x: cx, y: cy, width: cw, height: ch, border: parts[i].border });
+    }
+    return { canvas: cv, width: cv.w, height: cv.h, cells: cells, border: parts[0].border, key: 'button_sheet_' + layout, scale: P };
+  }
+
+  function generateKit(recipe, scale) {
+    var P = clampi(scale || 1, 1, 4);
+    var out = { scale: P, recipe: sanitizeRecipe(recipe), sprites: {} };
+    ELEMENTS.forEach(function (e) { out.sprites[e[0]] = renderElement(recipe, e[0], P); });
+    out.sprites.button_sheet_1x4 = makeSheet(recipe, '1x4', P);
+    out.sprites.button_sheet_2x2 = makeSheet(recipe, '2x2', P);
+    return out;
+  }
+
+  // ---------- 9-slice stretch ----------
+  // Resizes sprite into dstW x dstH keeping corners unscaled. Returns Canvas.
+  function nineSlice(sprite, dstW, dstH) {
+    var src = sprite.canvas, sw = sprite.width, sh = sprite.height, b = sprite.border;
+    dstW = Math.max(1, Math.round(dstW)); dstH = Math.max(1, Math.round(dstH));
+    var out = new Canvas(dstW, dstH);
+    var L = b.left, R = b.right, T = b.top, B = b.bottom;
+    // If destination is too small, shrink borders proportionally (corners shrink, but never stretch).
+    var sxL = L, sxR = R, syT = T, syB = B;
+    if (L + R > dstW) { var k = dstW / (L + R); sxL = Math.floor(L * k); sxR = dstW - sxL; }
+    if (T + B > dstH) { var k2 = dstH / (T + B); syT = Math.floor(T * k2); syB = dstH - syT; }
+    function mapRange(d, dStart, dLen, sStart, sLen) {
+      // returns source coordinate for destination offset d
+      if (dLen <= 0) return sStart;
+      return sStart + Math.min(sLen - 1, Math.floor(d * sLen / dLen));
+    }
+    for (var y = 0; y < dstH; y++) {
+      var sy;
+      if (y < syT) sy = (syT === T) ? y : Math.floor(y * T / Math.max(1, syT));
+      else if (y >= dstH - syB) { var yb = y - (dstH - syB); sy = (syB === B) ? sh - syB + yb : sh - B + Math.floor(yb * B / Math.max(1, syB)); }
+      else sy = mapRange(y - syT, 0, dstH - syT - syB, T, sh - T - B);
+      for (var x = 0; x < dstW; x++) {
+        var sx;
+        if (x < sxL) sx = (sxL === L) ? x : Math.floor(x * L / Math.max(1, sxL));
+        else if (x >= dstW - sxR) { var xb = x - (dstW - sxR); sx = (sxR === R) ? sw - sxR + xb : sw - R + Math.floor(xb * R / Math.max(1, sxR)); }
+        else sx = mapRange(x - sxL, 0, dstW - sxL - sxR, L, sw - L - R);
+        var si = (sy * sw + sx) * 4, di = (y * dstW + x) * 4;
+        out.d[di] = src.d[si]; out.d[di + 1] = src.d[si + 1]; out.d[di + 2] = src.d[si + 2]; out.d[di + 3] = src.d[si + 3];
+      }
+    }
+    out.drawnBorder = { left: sxL, right: sxR, top: syT, bottom: syB };
+    return out;
+  }
+
+  // ---------- PNG encoder ----------
+  var CRC_TABLE = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
+  function crc32(u8, start, end, c) {
+    c = (c == null ? 0xffffffff : c) >>> 0;
+    for (var i = start; i < end; i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ (c >>> 8);
+    return c >>> 0;
+  }
+  var LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  var LEN_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  var DIST_EXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  function BitWriter() { this.bytes = []; this.cur = 0; this.n = 0; }
+  BitWriter.prototype.put = function (val, bits) { // LSB-first
+    this.cur |= (val << this.n); this.n += bits;
+    while (this.n >= 8) { this.bytes.push(this.cur & 255); this.cur >>>= 8; this.n -= 8; }
+  };
+  BitWriter.prototype.putHuff = function (code, bits) { // Huffman codes are MSB-first
+    for (var i = bits - 1; i >= 0; i--) this.put((code >>> i) & 1, 1);
+  };
+  BitWriter.prototype.finish = function () { if (this.n > 0) { this.bytes.push(this.cur & 255); this.cur = 0; this.n = 0; } return this.bytes; };
+  function fixedLit(sym, bw) {
+    if (sym < 144) bw.putHuff(0x30 + sym, 8);
+    else if (sym < 256) bw.putHuff(0x190 + sym - 144, 9);
+    else if (sym < 280) bw.putHuff(sym - 256, 7);
+    else bw.putHuff(0xc0 + sym - 280, 8);
+  }
+  function deflateFixed(data) {
+    var bw = new BitWriter();
+    bw.put(1, 1); bw.put(1, 2); // final block, fixed Huffman
+    var head = new Int32Array(65536).fill(-1), prev = new Int32Array(Math.max(1, data.length)).fill(-1);
+    var n = data.length, i = 0;
+    function h3(p) { return ((data[p] << 10) ^ (data[p + 1] << 5) ^ data[p + 2]) & 65535; }
+    function insert(p) { if (p + 2 < n) { var h = h3(p); prev[p] = head[h]; head[h] = p; } }
+    while (i < n) {
+      var bestLen = 0, bestDist = 0;
+      if (i + 2 < n) {
+        var p = head[h3(i)], chain = 0, maxLen = Math.min(258, n - i);
+        while (p >= 0 && chain < 64 && i - p <= 32768) {
+          var l = 0;
+          while (l < maxLen && data[p + l] === data[i + l]) l++;
+          if (l > bestLen) { bestLen = l; bestDist = i - p; if (l >= maxLen) break; }
+          p = prev[p]; chain++;
+        }
+      }
+      if (bestLen >= 3) {
+        var li = 0; while (li < 28 && LEN_BASE[li + 1] <= bestLen) li++;
+        fixedLit(257 + li, bw); bw.put(bestLen - LEN_BASE[li], LEN_EXTRA[li]);
+        var di = 0; while (di < 29 && DIST_BASE[di + 1] <= bestDist) di++;
+        bw.putHuff(di, 5); bw.put(bestDist - DIST_BASE[di], DIST_EXTRA[di]);
+        for (var k = 0; k < bestLen; k++) insert(i + k);
+        i += bestLen;
+      } else {
+        fixedLit(data[i], bw); insert(i); i++;
+      }
+    }
+    fixedLit(256, bw);
+    return bw.finish();
+  }
+  function adler32(data) {
+    var a = 1, b = 0;
+    for (var i = 0; i < data.length; i++) { a = (a + data[i]) % 65521; b = (b + a) % 65521; }
+    return ((b << 16) | a) >>> 0;
+  }
+  function encodePNG(cv) {
+    var w = cv.w, h = cv.h;
+    var raw = new Uint8Array((w * 4 + 1) * h);
+    for (var y = 0; y < h; y++) { raw[y * (w * 4 + 1)] = 0; raw.set(cv.d.subarray(y * w * 4, (y + 1) * w * 4), y * (w * 4 + 1) + 1); }
+    var comp = deflateFixed(raw);
+    var z = new Uint8Array(2 + comp.length + 4);
+    z[0] = 0x78; z[1] = 0x9c; z.set(comp, 2);
+    var ad = adler32(raw); z[z.length - 4] = ad >>> 24; z[z.length - 3] = (ad >>> 16) & 255; z[z.length - 2] = (ad >>> 8) & 255; z[z.length - 1] = ad & 255;
+    var chunks = [];
+    function chunk(type, data) {
+      var out = new Uint8Array(12 + data.length);
+      var len = data.length;
+      out[0] = len >>> 24; out[1] = (len >>> 16) & 255; out[2] = (len >>> 8) & 255; out[3] = len & 255;
+      for (var i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+      out.set(data, 8);
+      var c = crc32(out, 4, 8 + data.length) ^ 0xffffffff;
+      out[8 + data.length] = c >>> 24; out[9 + data.length] = (c >>> 16) & 255; out[10 + data.length] = (c >>> 8) & 255; out[11 + data.length] = c & 255;
+      chunks.push(out);
+    }
+    var ihdr = new Uint8Array(13);
+    ihdr[0] = w >>> 24; ihdr[1] = (w >>> 16) & 255; ihdr[2] = (w >>> 8) & 255; ihdr[3] = w & 255;
+    ihdr[4] = h >>> 24; ihdr[5] = (h >>> 16) & 255; ihdr[6] = (h >>> 8) & 255; ihdr[7] = h & 255;
+    ihdr[8] = 8; ihdr[9] = 6;
+    chunk('IHDR', ihdr); chunk('IDAT', z); chunk('IEND', new Uint8Array(0));
+    var total = 8 + chunks.reduce(function (s, c) { return s + c.length; }, 0);
+    var png = new Uint8Array(total); png.set([137, 80, 78, 71, 13, 10, 26, 10], 0);
+    var off = 8; chunks.forEach(function (c) { png.set(c, off); off += c.length; });
+    return png;
+  }
+
+  // ---------- ZIP writer (deflate if CompressionStream unavailable -> stored) ----------
+  function zipStore(files) {
+    // files: [{name, data: Uint8Array}] -> stored ZIP (deterministic)
+    var parts = [], central = [], offset = 0;
+    function u16(a, v) { a.push(v & 255, (v >>> 8) & 255); }
+    function u32(a, v) { a.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255); }
+    files.forEach(function (f) {
+      var name = new TextEncoder().encode(f.name), data = f.data;
+      var crc = crc32(data, 0, data.length) ^ 0xffffffff;
+      var lh = [];
+      u32(lh, 0x04034b50); u16(lh, 20); u16(lh, 0x0800); u16(lh, 0); u16(lh, 0); u16(lh, 0x5c21);
+      u32(lh, crc); u32(lh, data.length); u32(lh, data.length); u16(lh, name.length); u16(lh, 0);
+      var lhu = new Uint8Array(lh);
+      parts.push(lhu, name, data);
+      var ch = [];
+      u32(ch, 0x02014b50); u16(ch, 20); u16(ch, 20); u16(ch, 0x0800); u16(ch, 0); u16(ch, 0); u16(ch, 0x5c21);
+      u32(ch, crc); u32(ch, data.length); u32(ch, data.length); u16(ch, name.length); u16(ch, 0); u16(ch, 0); u16(ch, 0); u16(ch, 0); u32(ch, 0); u32(ch, offset);
+      central.push(new Uint8Array(ch), name);
+      offset += lhu.length + name.length + data.length;
+    });
+    var cdSize = central.reduce(function (s, c) { return s + c.length; }, 0);
+    var end = []; u32(end, 0x06054b50); u16(end, 0); u16(end, 0); u16(end, files.length); u16(end, files.length); u32(end, cdSize); u32(end, offset); u16(end, 0);
+    var all = parts.concat(central, [new Uint8Array(end)]);
+    var total = all.reduce(function (s, c) { return s + c.length; }, 0);
+    var out = new Uint8Array(total), o = 0;
+    all.forEach(function (c) { out.set(c, o); o += c.length; });
+    return out;
+  }
+
+  // ---------- metadata & snippets ----------
+  function safeName(n) { return String(n).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'Custom'; }
+  function fileStem(recipe, key, scale) {
+    var e = ELEMENTS.filter(function (x) { return x[0] === key; })[0];
+    var stem = e ? e[1] : key;
+    return 'SliceLoomUI_' + safeName(sanitizeRecipe(recipe).name) + '_' + stem + '_' + scale + 'x.png';
+  }
+  function metadata(kit) {
+    var r = kit.recipe, P = kit.scale;
+    var sprites = ELEMENTS.map(function (e) {
+      var s = kit.sprites[e[0]];
+      return { key: e[0], label: e[2], file: fileStem(r, e[0], P), width: s.width, height: s.height, border: s.border, nineSlice: true };
+    });
+    var sheets = SHEETS.map(function (sh) {
+      var s = kit.sprites[sh[0]];
+      return {
+        key: sh[0], label: sh[1], file: fileStem(r, sh[0], P), width: s.width, height: s.height, layout: sh[0].slice(13),
+        cellWidth: s.cells[0].width, cellHeight: s.cells[0].height,
+        states: s.cells.map(function (c) { return { state: c.state, x: c.x, y: c.y, width: c.width, height: c.height, border: c.border }; })
+      };
+    });
+    return {
+      format: 'sliceloom-9slice-metadata', version: 1, generator: 'SliceLoom UI 1.0.0',
+      copyright: 'Copyright (c) 2026 Zhang Jun Wen',
+      kit: r.name, theme: r.theme, scale: P, pixelArt: r.pixel,
+      borderOrder: 'left, bottom, right, top (Unity spriteBorder = Vector4(left, bottom, right, top))',
+      sprites: sprites, sheets: sheets
+    };
+  }
+  function godotSnippet(kit) {
+    var md = metadata(kit), out = [];
+    out.push('; SliceLoom UI - Godot 4 StyleBoxTexture snippets for "' + md.kit + '" (' + md.scale + 'x)');
+    out.push('; Save each block as e.g. ' + md.kit.replace(/\W+/g, '_') + '_panel.tres and place the PNG next to it (adjust the res:// path).');
+    out.push('; Copyright (c) 2026 Zhang Jun Wen');
+    md.sprites.forEach(function (s) {
+      out.push('');
+      out.push('; ---- ' + s.label + ' ----');
+      out.push('[gd_resource type="StyleBoxTexture" format=3]');
+      out.push('');
+      out.push('[ext_resource type="Texture2D" path="res://' + s.file + '" id="1"]');
+      out.push('');
+      out.push('[resource]');
+      out.push('texture = ExtResource("1")');
+      out.push('texture_margin_left = ' + s.border.left + '.0');
+      out.push('texture_margin_top = ' + s.border.top + '.0');
+      out.push('texture_margin_right = ' + s.border.right + '.0');
+      out.push('texture_margin_bottom = ' + s.border.bottom + '.0');
+    });
+    return out.join('\n') + '\n';
+  }
+  function cssSnippet(kit) {
+    var md = metadata(kit), out = [];
+    out.push('/* SliceLoom UI - CSS border-image snippets for "' + md.kit + '" (' + md.scale + 'x) */');
+    out.push('/* Copyright (c) 2026 Zhang Jun Wen */');
+    if (md.pixelArt) out.push('.sliceloom-pixel { image-rendering: pixelated; }');
+    md.sprites.forEach(function (s) {
+      var cls = '.sliceloom-' + s.key.replace(/_/g, '-');
+      var b = s.border;
+      out.push('');
+      out.push('/* ' + s.label + ' - ' + s.width + 'x' + s.height + ' */');
+      out.push(cls + ' {');
+      out.push('  border-style: solid;');
+      out.push('  border-width: ' + b.top + 'px ' + b.right + 'px ' + b.bottom + 'px ' + b.left + 'px;');
+      out.push('  border-image: url("' + s.file + '") ' + b.top + ' ' + b.right + ' ' + b.bottom + ' ' + b.left + ' fill stretch;');
+      if (md.pixelArt) out.push('  image-rendering: pixelated;');
+      out.push('}');
+    });
+    var sh = md.sheets[0];
+    out.push('');
+    out.push('/* Button states from the 1x4 sheet ' + sh.file + ' (' + sh.width + 'x' + sh.height + '), order: normal, hover, pressed, disabled */');
+    sh.states.forEach(function (st, i) {
+      var b = st.border;
+      out.push('.sliceloom-button-sheet-' + st.state + ' {');
+      out.push('  border-style: solid;');
+      out.push('  border-width: ' + b.top + 'px ' + b.right + 'px ' + b.bottom + 'px ' + b.left + 'px;');
+      out.push('  border-image: url("' + sh.file + '") ' + b.top + ' ' + (sh.width - st.x - st.width + b.right) + ' ' + (sh.height - st.y - st.height + b.bottom) + ' ' + (st.x + b.left) + ' fill stretch;');
+      out.push('}');
+    });
+    return out.join('\n') + '\n';
+  }
+
+  function kitFiles(kit) {
+    var r = kit.recipe, P = kit.scale, files = [];
+    ELEMENTS.concat(SHEETS).forEach(function (e) {
+      files.push({ name: fileStem(r, e[0], P), data: encodePNG(kit.sprites[e[0]].canvas) });
+    });
+    var enc = new TextEncoder();
+    files.push({ name: '9slice_metadata.json', data: enc.encode(JSON.stringify(metadata(kit), null, 2) + '\n') });
+    files.push({ name: 'godot_stylebox_snippets.tres.txt', data: enc.encode(godotSnippet(kit)) });
+    files.push({ name: 'css_border_image.css', data: enc.encode(cssSnippet(kit)) });
+    files.push({ name: safeName(r.name) + '.uikit.json', data: enc.encode(recipeToJson(r)) });
+    return files;
+  }
+
+  root.SliceLoomUI = {
+    VERSION: '1.0.0', THEMES: THEMES, CATEGORIES: CATEGORIES, ELEMENTS: ELEMENTS, SHEETS: SHEETS, ELEMENT_TYPES: ELEMENT_TYPES,
+    CORNERS: CORNERS, TEXTURES: TEXTURES,
+    defaultRecipe: defaultRecipe, sanitizeRecipe: sanitizeRecipe, recipeToJson: recipeToJson, recipeFromJson: recipeFromJson,
+    themeByName: themeByName, renderElement: renderElement, makeSheet: makeSheet, generateKit: generateKit, nineSlice: nineSlice,
+    encodePNG: encodePNG, zipStore: zipStore, metadata: metadata, godotSnippet: godotSnippet, cssSnippet: cssSnippet,
+    kitFiles: kitFiles, fileStem: fileStem, safeName: safeName, hash01: hash01, Canvas: Canvas
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SliceLoomUI;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { themeIndex: 0, recipe: S.defaultRecipe(0), scale: 2, kit: null, guidesKit: false, guides: true, hudSel: 0, toggle: true, slider: 0.62, hp: 0.72, disabled: false };
+
+  function toCanvas(cv, pixel) {
+    var c = document.createElement('canvas'); c.width = cv.w; c.height = cv.h;
+    var g = c.getContext('2d'); var id = g.createImageData(cv.w, cv.h); id.data.set(cv.d); g.putImageData(id, 0, 0);
+    if (pixel) c.classList.add('px');
+    return c;
+  }
+  function drawInto(target, cv) {
+    target.width = cv.w; target.height = cv.h;
+    var g = target.getContext('2d'); var id = g.createImageData(cv.w, cv.h); id.data.set(cv.d); g.putImageData(id, 0, 0);
+  }
+  function download(name, data, mime) {
+    var blob = new Blob([data], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    setStatus('Saved ' + name);
+  }
+  var toastT;
+  function setStatus(t) { $('status').textContent = t; var el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { el.style.display = 'none'; }, 2200); }
+
+  function drawGuides(canvas, b, color1, color2) {
+    var g = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+    g.save();
+    g.fillStyle = color1 || 'rgba(255,40,70,0.95)';
+    g.fillRect(b.left, 0, 1, h); g.fillRect(w - b.right - 1, 0, 1, h);
+    g.fillStyle = color2 || 'rgba(0,230,255,0.95)';
+    g.fillRect(0, b.top, w, 1); g.fillRect(0, h - b.bottom - 1, w, 1);
+    g.restore();
+  }
+
+  // ---------- theme list ----------
+  function buildThemeList() {
+    var host = $('themeList'); host.innerHTML = '';
+    S.CATEGORIES.forEach(function (cat) {
+      var h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; host.appendChild(h);
+      S.THEMES.forEach(function (t, i) {
+        if (t.category !== cat) return;
+        var d = document.createElement('div'); d.className = 'theme'; d.dataset.index = i; d.id = 'theme-' + i;
+        var sp = S.renderElement(S.defaultRecipe(i), 'button_normal', 1);
+        var c = toCanvas(sp.canvas, t.pixel); d.appendChild(c);
+        var n = document.createElement('span'); n.textContent = t.name; d.appendChild(n);
+        if (t.pixel) { var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = 'PIXEL'; d.appendChild(tg); }
+        d.addEventListener('click', function () { selectTheme(i); });
+        host.appendChild(d);
+      });
+    });
+  }
+  function selectTheme(i) {
+    state.themeIndex = i; state.recipe = S.defaultRecipe(i);
+    regenerate();
+  }
+
+  // ---------- controls ----------
+  var COLORS = [['base', 'Base'], ['accent', 'Accent'], ['border', 'Border'], ['highlight', 'Highlight'], ['shadow', 'Shadow'], ['text', 'Text']];
+  function buildControls() {
+    var host = $('colorCtls');
+    COLORS.forEach(function (c) {
+      var d = document.createElement('div'); d.className = 'ctl';
+      d.innerHTML = '<label>' + c[1] + '</label><input type="color" id="col_' + c[0] + '"><span class="val" id="col_' + c[0] + 'V"></span>';
+      host.appendChild(d);
+      d.querySelector('input').addEventListener('input', function (e) { state.recipe[c[0]] = e.target.value; regenerate(); });
+    });
+    var tex = $('texture');
+    S.TEXTURES.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; tex.appendChild(o); });
+    var ss = $('stretchSprite');
+    S.ELEMENTS.forEach(function (e) { var o = document.createElement('option'); o.value = e[0]; o.textContent = e[2]; ss.appendChild(o); });
+    ['borderWidth', 'cornerSize', 'bevel', 'innerGlow', 'shadowSize', 'textureAmount'].forEach(function (k) {
+      $(k).addEventListener('input', function (e) { state.recipe[k] = +e.target.value; regenerate(); });
+    });
+    ['corner', 'texture', 'ornament'].forEach(function (k) { $(k).addEventListener('change', function (e) { state.recipe[k] = e.target.value; if (k === 'corner' && e.target.value === 'square') state.recipe.cornerSize = 0; regenerate(); }); });
+    ['pixel', 'glass', 'header'].forEach(function (k) { $(k).addEventListener('change', function (e) { state.recipe[k] = e.target.checked; regenerate(); }); });
+    $('seed').addEventListener('change', function (e) { state.recipe.seed = Math.round(+e.target.value) || 0; regenerate(); });
+    $('btnSeed').addEventListener('click', function () { state.recipe.seed = (Math.imul(state.recipe.seed | 0, 1103515245) + 12345) & 0x7fffffff; regenerate(); });
+    $('scale').addEventListener('change', function (e) { state.scale = +e.target.value; regenerate(); });
+    $('btnReset').addEventListener('click', function () { state.recipe = S.defaultRecipe(state.themeIndex); regenerate(); });
+    $('btnRandom').addEventListener('click', function () {
+      var r = state.recipe; r.seed = (r.seed + 7919) & 0x7fffffff;
+      var shift = ((r.seed % 60) - 30);
+      ['base', 'accent', 'border'].forEach(function (k) { r[k] = hueShift(r[k], shift); });
+      regenerate();
+    });
+  }
+  function hueShift(hex, deg) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0;
+    if (d > 0) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+    h = (h + deg + 360) % 360;
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, rr, gg, bb;
+    if (h < 60) { rr = c; gg = x; bb = 0; } else if (h < 120) { rr = x; gg = c; bb = 0; } else if (h < 180) { rr = 0; gg = c; bb = x; }
+    else if (h < 240) { rr = 0; gg = x; bb = c; } else if (h < 300) { rr = x; gg = 0; bb = c; } else { rr = c; gg = 0; bb = x; }
+    function p(v) { var t = Math.round((v + m) * 255).toString(16); return t.length < 2 ? '0' + t : t; }
+    return '#' + p(rr) + p(gg) + p(bb);
+  }
+  function syncControls() {
+    var r = state.recipe;
+    COLORS.forEach(function (c) { $('col_' + c[0]).value = r[c[0]]; $('col_' + c[0] + 'V').textContent = r[c[0]]; });
+    ['borderWidth', 'cornerSize', 'bevel', 'innerGlow', 'shadowSize', 'textureAmount'].forEach(function (k) { $(k).value = r[k]; $(k + 'V').textContent = r[k]; });
+    $('corner').value = r.corner; $('texture').value = r.texture; $('ornament').value = r.ornament;
+    $('pixel').checked = r.pixel; $('glass').checked = r.glass; $('header').checked = r.header; $('seed').value = r.seed;
+    $('scale').value = state.scale;
+    document.querySelectorAll('.theme').forEach(function (d) { d.classList.toggle('sel', +d.dataset.index === state.themeIndex && r.theme === S.THEMES[state.themeIndex].name); });
+  }
+
+  // ---------- render ----------
+  function regenerate() {
+    state.recipe = S.sanitizeRecipe(state.recipe);
+    state.kit = S.generateKit(state.recipe, state.scale);
+    syncControls();
+    renderKitGallery(); renderStretch(); renderHud(); renderStates(); renderMeta();
+    $('kitInfo').textContent = '— ' + state.recipe.name + ' · ' + state.scale + 'x · 8 element types · 15 sprites + 2 button sheets';
+    $('pixelPill').textContent = state.recipe.pixel ? 'Pixel-crisp mode' : 'Smooth HD mode';
+  }
+
+  function spriteTile(key, label, zoom) {
+    var sp = state.kit.sprites[key];
+    var d = document.createElement('div'); d.className = 'sprite'; d.dataset.key = key;
+    var c = toCanvas(sp.canvas, state.recipe.pixel); c.classList.add('checker');
+    if (zoom && zoom !== 1) { c.style.width = (sp.width * zoom) + 'px'; c.style.height = (sp.height * zoom) + 'px'; }
+    if (state.guidesKit) drawGuides(c, sp.border);
+    d.appendChild(c);
+    var l = document.createElement('div'); l.className = 'lbl'; var b = sp.border;
+    l.textContent = label + ' · ' + sp.width + '×' + sp.height; d.appendChild(l);
+    var l2 = document.createElement('div'); l2.className = 'lbl'; l2.textContent = 'L' + b.left + ' B' + b.bottom + ' R' + b.right + ' T' + b.top; d.appendChild(l2);
+    var btn = document.createElement('button'); btn.className = 'btn dl'; btn.textContent = 'PNG';
+    btn.addEventListener('click', function () { download(S.fileStem(state.recipe, key, state.scale), S.encodePNG(sp.canvas), 'image/png'); });
+    d.appendChild(btn);
+    return d;
+  }
+  function renderKitGallery() {
+    var host = $('kitGallery'); host.innerHTML = '';
+    var z = state.scale === 1 ? 2 : 1;
+    S.ELEMENTS.forEach(function (e) { host.appendChild(spriteTile(e[0], e[2], z)); });
+    S.SHEETS.forEach(function (e) { host.appendChild(spriteTile(e[0], e[1], z)); });
+  }
+
+  // ---------- stretch tester ----------
+  function renderStretch() {
+    var key = $('stretchSprite').value || 'panel';
+    var sp = state.kit.sprites[key];
+    var W = +$('stretchW').value, H = +$('stretchH').value;
+    $('stretchWv').textContent = W + ' px'; $('stretchHv').textContent = H + ' px';
+    var out = S.nineSlice(sp, W, H);
+    var c = $('stretchCanvas');
+    drawInto(c, out);
+    var zoom = +$('stretchZoom').value;
+    var disp = state.scale === 1 ? 2 : 1;
+    c.style.width = (W * zoom * disp) + 'px'; c.style.height = (H * zoom * disp) + 'px';
+    c.classList.toggle('px', true);
+    var db = out.drawnBorder;
+    if (state.guides) drawGuides(c, db);
+    $('stretchSpriteLbl').textContent = '— ' + key + ' source ' + sp.width + '×' + sp.height;
+    // corner integrity: compare each corner block with the source corner block
+    var ok = cornersIntact(sp, out, db);
+    $('cornerCheck').textContent = ok ? 'corners intact ✓' : 'corners scaled';
+    $('cornerCheck').className = 'val ' + (ok ? 'ok' : 'bad');
+    state.lastStretch = { key: key, W: W, H: H, ok: ok };
+  }
+  function cornersIntact(sp, out, db) {
+    var s = sp.canvas, b = sp.border;
+    if (db.left !== b.left || db.right !== b.right || db.top !== b.top || db.bottom !== b.bottom) return true; // shrunken case, skip
+    var regions = [[0, 0, b.left, b.top, 0, 0], [sp.width - b.right, 0, b.right, b.top, out.w - b.right, 0],
+      [0, sp.height - b.bottom, b.left, b.bottom, 0, out.h - b.bottom], [sp.width - b.right, sp.height - b.bottom, b.right, b.bottom, out.w - b.right, out.h - b.bottom]];
+    for (var i = 0; i < 4; i++) {
+      var r = regions[i];
+      for (var y = 0; y < r[3]; y++) for (var x = 0; x < r[2]; x++) {
+        var si = ((r[1] + y) * sp.width + r[0] + x) * 4, di = ((r[5] + y) * out.w + r[4] + x) * 4;
+        for (var k = 0; k < 4; k++) if (s.d[si + k] !== out.d[di + k]) return false;
+      }
+    }
+    return true;
+  }
+
+  // ---------- HUD sandbox ----------
+  function sliced(key, w, h) {
+    var sp = state.kit.sprites[key];
+    var out = S.nineSlice(sp, Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+    return toCanvas(out, state.recipe.pixel);
+  }
+  function place(parent, el, x, y) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.classList.add('abs'); parent.appendChild(el); return el; }
+  function textColor(kind) { return state.recipe.text; }
+  function label(text, color, size, bold) {
+    var t = document.createElement('span'); t.className = 'lbltxt'; t.textContent = text; t.style.color = color;
+    if (size) t.style.fontSize = size + 'px'; if (bold) t.style.fontWeight = '800';
+    return t;
+  }
+  function renderHud() {
+    var hud = $('hud'); hud.innerHTML = '';
+    var P = state.scale;
+    var k = P === 1 ? 2 : (P === 2 ? 1.5 : 1);
+    var u = P * k;
+    var W = hud.clientWidth || 600;
+    var ink = textColor();
+    var wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;gap:14px;align-items:flex-start;padding:10px;';
+    hud.appendChild(wrap);
+    // ---- left window panel ----
+    var pw = Math.round(Math.min(Math.max(250, W * 0.5), 230 * Math.max(1, u / 2)) );
+    pw = Math.round(Math.max(260, Math.min(W * 0.52, 420)));
+    var left = document.createElement('div'); left.style.cssText = 'position:relative;flex:none;width:' + pw + 'px;';
+    wrap.appendChild(left);
+    var inner = document.createElement('div');
+    var padX = Math.round(14 * Math.max(1, P * 0.75));
+    inner.style.cssText = 'position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;padding:' + padX + 'px;padding-top:0;';
+    var headH = state.recipe.header ? Math.round(18 * u) + 6 : Math.round(16 * Math.max(1, P * 0.75)) + 14;
+    var title = document.createElement('div');
+    title.style.cssText = 'height:' + headH + 'px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:' + Math.max(13, Math.round(6.5 * u)) + 'px;color:' + ink + ';text-shadow:0 1px 0 rgba(0,0,0,.3);margin:0 -' + padX + 'px 2px;';
+    title.textContent = state.recipe.name; title.id = 'hudTitle';
+    inner.appendChild(title);
+    // bars
+    var bh = Math.round(Math.max(20, 11 * u));
+    [['HP', true, state.hp], ['MP', false, 0.45]].forEach(function (bar) {
+      var row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:8px;';
+      var bw = pw - padX * 2 - 34;
+      var box = document.createElement('div'); box.style.cssText = 'position:relative;width:' + bw + 'px;height:' + bh + 'px;';
+      var frame = sliced('progress_frame', bw, bh); frame.style.cssText = 'position:absolute;inset:0;'; box.appendChild(frame);
+      var inset = Math.max(3, Math.round(2.2 * u));
+      var fillW = Math.max(4, Math.round((bw - inset * 2) * bar[2]));
+      var fc = toCanvas(S.nineSlice(state.kit.sprites.progress_fill, fillW, bh - inset * 2), state.recipe.pixel);
+      if (bar[1]) {
+        var g = fc.getContext('2d'); var id = g.getImageData(0, 0, fc.width, fc.height);
+        for (var q = 0; q < id.data.length; q += 4) { var l = (id.data[q] * 0.3 + id.data[q + 1] * 0.59 + id.data[q + 2] * 0.11) / 255; id.data[q] = Math.min(255, 80 + l * 190); id.data[q + 1] = Math.round(l * 80); id.data[q + 2] = Math.round(l * 80); }
+        g.putImageData(id, 0, 0);
+      }
+      fc.style.cssText = 'position:absolute;left:' + inset + 'px;top:' + inset + 'px;'; fc.dataset.bar = bar[0];
+      box.appendChild(fc);
+      row.appendChild(box);
+      var lab = document.createElement('span'); lab.textContent = bar[0]; lab.style.cssText = 'color:' + ink + ';font-weight:700;width:26px;';
+      row.appendChild(lab);
+      inner.appendChild(row);
+    });
+    // buttons
+    var bw2 = Math.round((pw - padX * 2 - 10) / 2), bh2 = Math.round(Math.max(36, 19 * u));
+    var brow = document.createElement('div'); brow.style.cssText = 'display:flex;gap:10px;';
+    ['Play', 'Options'].forEach(function (name) {
+      var b = document.createElement('div'); b.className = 'hudbtn'; b.style.cssText = 'position:relative;width:' + bw2 + 'px;height:' + bh2 + 'px;font-size:' + Math.max(12, Math.round(6 * u)) + 'px;';
+      b.dataset.role = 'hud-button';
+      function paint(sname) {
+        b.innerHTML = '';
+        var c = sliced(state.disabled ? 'button_disabled' : 'button_' + sname, bw2, bh2); c.style.cssText = 'position:absolute;inset:0;'; b.appendChild(c);
+        var t = label(name, state.disabled ? '#9a9a9a' : ink, null, true); if (sname === 'pressed' && !state.disabled) t.style.paddingTop = (P) + 'px';
+        b.appendChild(t); b.dataset.state = state.disabled ? 'disabled' : sname;
+      }
+      paint('normal');
+      b.addEventListener('mouseenter', function () { if (!state.disabled) paint('hover'); });
+      b.addEventListener('mouseleave', function () { paint('normal'); });
+      b.addEventListener('mousedown', function () { if (!state.disabled) paint('pressed'); });
+      b.addEventListener('mouseup', function () { if (!state.disabled) { paint('hover'); state.hp = state.hp > 0.3 ? state.hp - 0.15 : 0.85; setStatus(name + ' clicked'); renderHud(); } });
+      brow.appendChild(b);
+    });
+    inner.appendChild(brow);
+    // toggle + slider
+    var trow = document.createElement('div'); trow.style.cssText = 'display:flex;align-items:center;gap:10px;';
+    var tsz = Math.round(Math.max(28, 15 * u));
+    var tg = document.createElement('div'); tg.className = 'toggle'; tg.id = 'hudToggle'; tg.dataset.checked = state.toggle;
+    var tcw = document.createElement('div'); tcw.style.cssText = 'position:relative;width:' + tsz + 'px;height:' + tsz + 'px;';
+    var tc = sliced(state.toggle ? 'toggle_on' : 'toggle_off', tsz, tsz); tc.style.cssText = 'position:absolute;inset:0;'; tcw.appendChild(tc);
+    tg.appendChild(tcw);
+    var tl = document.createElement('span'); tl.textContent = 'Sound'; tl.style.color = ink; tg.appendChild(tl);
+    tg.addEventListener('click', function () { state.toggle = !state.toggle; renderHud(); });
+    trow.appendChild(tg);
+    var slH = Math.round(Math.max(12, 7 * u));
+    var hh = Math.round(Math.max(24, 14 * u)), hw = Math.round(hh * 0.75);
+    var slW = Math.max(80, pw - padX * 2 - tsz - 70);
+    var sl = document.createElement('div'); sl.className = 'slider'; sl.id = 'hudSlider'; sl.style.cssText = 'position:relative;width:' + slW + 'px;height:' + hh + 'px;margin-left:auto;';
+    var track = sliced('slider_track', slW, slH); track.style.cssText = 'position:absolute;left:0;top:' + ((hh - slH) / 2) + 'px;'; sl.appendChild(track);
+    var handle = sliced('slider_handle', hw, hh); handle.style.cssText = 'position:absolute;top:0;left:' + Math.round(state.slider * (slW - hw)) + 'px;'; handle.id = 'hudHandle'; sl.appendChild(handle);
+    function setFromEvent(e) { var r = sl.getBoundingClientRect(); state.slider = Math.min(1, Math.max(0, (e.clientX - r.left - hw / 2) / (slW - hw))); renderHud(); }
+    sl.addEventListener('mousedown', function (e) { hudDrag = true; setFromEvent(e); e.preventDefault(); });
+    sl.dataset.value = state.slider.toFixed(3);
+    trow.appendChild(sl);
+    inner.appendChild(trow);
+    left.appendChild(inner);
+    var ph = inner.offsetHeight + Math.round(padX * 0.6);
+    var panel = sliced('panel', pw, ph); panel.style.cssText = 'position:absolute;left:0;top:0;';
+    left.insertBefore(panel, inner);
+    left.style.height = ph + 'px';
+
+    // ---- right: inventory, badge, tooltip ----
+    var right = document.createElement('div'); right.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;min-width:0;';
+    wrap.appendChild(right);
+    var avail = W - pw - 44;
+    var cell = Math.floor(Math.min(Math.max(40, 22 * u), (avail - 18) / 4));
+    cell = Math.max(34, cell);
+    var inv = document.createElement('div'); inv.className = 'inv'; inv.id = 'hudInv';
+    var icons = ['🗡️', '🛡️', '🧪', '🏹', '💎', '🍞', '🔑', '📜'];
+    for (var i = 0; i < 8; i++) {
+      (function (i) {
+        var c = document.createElement('div'); c.className = 'cell'; c.style.cssText = 'position:relative;width:' + cell + 'px;height:' + cell + 'px;';
+        var sc = sliced(i === state.hudSel ? 'slot_selected' : 'slot', cell, cell); sc.style.cssText = 'position:absolute;inset:0;'; c.appendChild(sc);
+        var ic = document.createElement('i'); ic.textContent = icons[i]; ic.style.fontSize = Math.round(cell * 0.42) + 'px'; c.appendChild(ic);
+        c.dataset.selected = i === state.hudSel;
+        c.addEventListener('click', function () { state.hudSel = i; renderHud(); });
+        inv.appendChild(c);
+      })(i);
+    }
+    right.appendChild(inv);
+    var brow2 = document.createElement('div'); brow2.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+    var bwid = Math.round(Math.max(64, 32 * u)), bhei = Math.round(Math.max(26, 13 * u));
+    var badge = document.createElement('div'); badge.style.cssText = 'position:relative;width:' + bwid + 'px;height:' + bhei + 'px;flex:none;';
+    var bc = sliced('badge', bwid, bhei); bc.style.cssText = 'position:absolute;inset:0;'; badge.appendChild(bc);
+    badge.appendChild(label('NEW', '#ffffff', Math.max(11, Math.round(5 * u)), true));
+    brow2.appendChild(badge);
+    right.appendChild(brow2);
+    var names = ['Iron Sword', 'Oak Shield', 'Health Potion', 'Longbow', 'Sapphire', 'Bread', 'Brass Key', 'Old Scroll'];
+    var tw = Math.round(Math.min(avail, Math.max(170, 90 * u))), th = Math.round(Math.max(64, 27 * u));
+    var tip = document.createElement('div'); tip.style.cssText = 'position:relative;width:' + tw + 'px;height:' + th + 'px;';
+    var tcv = sliced('tooltip', tw, th); tcv.style.cssText = 'position:absolute;inset:0;'; tip.appendChild(tcv);
+    var ts = document.createElement('span'); ts.className = 'lbltxt'; ts.style.cssText = 'flex-direction:column;color:' + ink + ';gap:2px;';
+    ts.innerHTML = '<b>' + names[state.hudSel] + '</b><small>Inventory slot ' + (state.hudSel + 1) + ' · hover tooltip</small>';
+    tip.appendChild(ts);
+    right.appendChild(tip);
+    hud.style.minHeight = (Math.max(ph, right.offsetHeight) + 20) + 'px';
+  }
+  var hudDrag = false;
+  window.addEventListener('mousemove', function (e) {
+    if (!hudDrag) return;
+    var sl = $('hudSlider'); if (!sl) { hudDrag = false; return; }
+    var handle = $('hudHandle'); var hw = handle ? handle.width : 10;
+    var r = sl.getBoundingClientRect(); state.slider = Math.min(1, Math.max(0, (e.clientX - r.left - hw / 2) / (r.width - hw))); renderHud();
+  });
+  window.addEventListener('mouseup', function () { hudDrag = false; });
+
+  function renderStates() {
+    var host = $('statesRow'); host.innerHTML = '';
+    var z = state.scale === 1 ? 2 : 1;
+    ['button_normal', 'button_hover', 'button_pressed', 'button_disabled'].forEach(function (k) {
+      var sp = state.kit.sprites[k];
+      var d = document.createElement('div'); d.className = 'st'; d.dataset.state = k;
+      var wrap = document.createElement('div'); wrap.style.position = 'relative'; wrap.style.display = 'inline-block';
+      var c = toCanvas(sp.canvas, state.recipe.pixel); c.classList.add('checker'); c.style.width = sp.width * z + 'px'; c.style.height = sp.height * z + 'px';
+      if (state.guidesKit) drawGuides(c, sp.border);
+      wrap.appendChild(c);
+      var t = document.createElement('span'); t.className = 'lbltxt'; t.textContent = k.slice(7).toUpperCase(); t.style.color = k === 'button_disabled' ? '#aaa' : textColor();
+      wrap.appendChild(t);
+      d.appendChild(wrap);
+      var l = document.createElement('div'); l.textContent = k.replace('button_', '') + ' · ' + sp.width + '×' + sp.height; d.appendChild(l);
+      host.appendChild(d);
+    });
+    S.SHEETS.forEach(function (e) {
+      var sp = state.kit.sprites[e[0]];
+      var d = document.createElement('div'); d.className = 'st'; d.dataset.sheet = e[0];
+      var c = toCanvas(sp.canvas, state.recipe.pixel); c.classList.add('checker');
+      var zz = e[0] === 'button_sheet_1x4' ? Math.min(z, 1) : z;
+      c.style.width = sp.width * zz + 'px'; c.style.height = sp.height * zz + 'px';
+      if (state.guidesKit) {
+        sp.cells.forEach(function (cell) {
+          var g = c.getContext('2d'); g.save(); g.translate(cell.x, cell.y);
+          var tmp = document.createElement('canvas');
+          g.fillStyle = 'rgba(255,40,70,0.95)'; g.fillRect(cell.border.left, 0, 1, cell.height); g.fillRect(cell.width - cell.border.right - 1, 0, 1, cell.height);
+          g.fillStyle = 'rgba(0,230,255,0.95)'; g.fillRect(0, cell.border.top, cell.width, 1); g.fillRect(0, cell.height - cell.border.bottom - 1, cell.width, 1);
+          g.restore();
+        });
+      }
+      d.appendChild(c);
+      var l = document.createElement('div'); l.textContent = e[1] + ' · ' + sp.width + '×' + sp.height; d.appendChild(l);
+      host.appendChild(d);
+    });
+  }
+
+  function renderMeta() {
+    var md = S.metadata(state.kit);
+    var lines = md.sprites.map(function (s) { var b = s.border; return (s.file + ' '.repeat(80)).slice(0, Math.max(62, s.file.length + 2)) + (s.width + 'x' + s.height + '      ').slice(0, 10) + 'spriteBorder(' + b.left + ', ' + b.bottom + ', ' + b.right + ', ' + b.top + ')'; });
+    md.sheets.forEach(function (s) { lines.push(s.file + '  ' + s.width + 'x' + s.height + '  Multiple, 4 sliced cells'); });
+    $('metaBox').textContent = lines.join('\n');
+  }
+
+  // ---------- exports ----------
+  function exportZip() {
+    var files = S.kitFiles(state.kit);
+    var zip = S.zipStore(files);
+    download('SliceLoomUI_' + S.safeName(state.recipe.name) + '_' + state.scale + 'x_kit.zip', zip, 'application/zip');
+    return files.length;
+  }
+  function bindExports() {
+    $('btnZip').addEventListener('click', exportZip);
+    $('btnRecipe').addEventListener('click', function () { download(S.safeName(state.recipe.name) + '.uikit.json', S.recipeToJson(state.recipe), 'application/json'); });
+    $('btnImport').addEventListener('click', function () { $('fileRecipe').click(); });
+    $('fileRecipe').addEventListener('change', function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { loadRecipeText(String(rd.result)); };
+      rd.readAsText(f);
+      e.target.value = '';
+    });
+    $('btnGuides').addEventListener('click', function () { state.guides = !state.guides; $('btnGuides').classList.toggle('active', state.guides); renderStretch(); });
+    $('btnGuidesKit').addEventListener('click', function () { state.guidesKit = !state.guidesKit; $('btnGuidesKit').classList.toggle('active', state.guidesKit); renderKitGallery(); renderStates(); });
+    ['stretchW', 'stretchH', 'stretchZoom', 'stretchSprite'].forEach(function (id) { $(id).addEventListener('input', renderStretch); });
+    $('hudDisabled').addEventListener('change', function (e) { state.disabled = e.target.checked; renderHud(); });
+    window.addEventListener('resize', function () { renderHud(); });
+  }
+  function loadRecipeText(text) {
+    try {
+      var r = S.recipeFromJson(text);
+      state.recipe = r;
+      var idx = S.themeByName(r.theme); state.themeIndex = idx >= 0 ? idx : state.themeIndex;
+      regenerate(); setStatus('Imported recipe "' + r.name + '"'); return true;
+    } catch (err) { setStatus('Import failed: ' + err.message); return false; }
+  }
+
+  buildThemeList(); buildControls(); bindExports(); regenerate();
+
+  // Public API for automation / tests
+  window.SliceLoomApp = {
+    state: state,
+    selectTheme: selectTheme,
+    setScale: function (s) { state.scale = s; regenerate(); },
+    setParam: function (k, v) { state.recipe[k] = v; regenerate(); },
+    setStretch: function (w, h, key) { if (key) $('stretchSprite').value = key; $('stretchW').value = w; $('stretchH').value = h; renderStretch(); return state.lastStretch; },
+    toggleGuides: function () { $('btnGuides').click(); return state.guides; },
+    guidesVisible: function () { return state.guides; },
+    exportZipBytes: function () { return S.zipStore(S.kitFiles(state.kit)); },
+    kitFiles: function () { return S.kitFiles(state.kit); },
+    exportRecipeText: function () { return S.recipeToJson(state.recipe); },
+    loadRecipeText: loadRecipeText,
+    regenerate: regenerate
+  };
+})();
+</script>
+
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button class="modal-close" id="proModalClose" aria-label="Close">×</button>
+    <div class="modal-kicker">SliceLoom UI Pro</div>
+    <h2 id="proModalTitle">Upgrade to SliceLoom UI Pro</h2>
+    <p id="proModalReason" class="modal-reason"></p>
+    <img class="modal-demo" src="demo.gif" width="440" height="300" alt="SliceLoom UI demo: 9-slice panels, buttons, HP bars and HUD elements across game UI themes" loading="lazy">
+    <div class="compare">
+      <div><h3>Lite (Free)</h3><ul><li>6 free themes (all 4 categories)</li><li>1x scale</li><li>Live 9-Slice Stretch Tester &amp; border guide overlay</li><li>Live Interactive HUD Sandbox</li><li>Full color, shape &amp; texture controls</li><li>Panel PNG + Button 4-State Sheet PNG export</li></ul></div>
+      <div class="pro-col"><h3>Pro ($5.99)</h3><ul><li>All 24 themes</li><li>1x, 2x, 3x &amp; 4x HD scales</li><li>All 15 sprites + both button sheets as PNG</li><li>Export Complete Kit (.zip): 9slice_metadata.json, Godot .tres, CSS border-image</li><li>.uikit.json recipe import / export</li><li>Offline HTML5 app + Unity 2022.3 LTS+ Editor tool</li></ul></div>
+    </div>
+    <a class="modal-cta" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get SliceLoom UI Pro ($5.99) — 24 Themes, 4x HD Scales, Full Kit ZIP &amp; Unity Editor Tool</a>
+    <div class="modal-fine">One-time purchase · Offline HTML5 app + Unity Editor tool (Unity 2022.3 LTS+)</div>
+  </div>
+</div>
+
+<script src="lite.js"></script>
+</body>
+</html>
